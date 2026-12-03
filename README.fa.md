@@ -885,3 +885,185 @@ ECC/
 |   |-- doc-updater.md       # همگام‌سازی مستندات
 |   |-- docs-lookup.md       # جست‌وجوی مستندات و API
 ~~~
+
+
+|   |-- chief-of-staff.md    # اولویت‌بندی ارتباطات و پیش‌نویس‌ها
+|   |-- loop-operator.md     # اجرای حلقه‌های خودکار
+|   |-- harness-optimizer.md # بهینه‌سازی تنظیمات محیط عامل
+|   |-- cpp-reviewer.md      # بازبینی کد C++
+|   |-- cpp-build-resolver.md # رفع خطاهای ساخت C++
+|   |-- fsharp-reviewer.md   # بازبینی کد تابعی F#
+|   |-- go-reviewer.md       # بازبینی کد Go
+|   |-- go-build-resolver.md # رفع خطاهای ساخت Go
+|   |-- python-reviewer.md   # بازبینی کد Python
+|   |-- database-reviewer.md # بازبینی پایگاه داده/Supabase
+|   |-- typescript-reviewer.md # بازبینی کد TypeScript/JavaScript
+|   |-- java-reviewer.md     # بازبینی کد Java/Spring Boot
+|   |-- java-build-resolver.md # خطاهای ساخت Java/Maven/Gradle
+|   |-- kotlin-reviewer.md   # بازبینی کد Kotlin/Android/KMP
+|   |-- kotlin-build-resolver.md # خطاهای ساخت Kotlin/Gradle
+|   |-- harmonyos-app-resolver.md # توسعه برنامه HarmonyOS/ArkTS
+|   |-- ruby-reviewer.md     # بازبینی کد Ruby/Rails
+|   |-- rust-reviewer.md     # بازبینی کد Rust
+|   |-- rust-build-resolver.md # رفع خطاهای ساخت Rust
+|   |-- pytorch-build-resolver.md # خطاهای آموزش PyTorch/CUDA
+|   |-- mle-reviewer.md      # بازبینی خط لوله ML عملیاتی، ارزیابی، ارائه و پایش
+|
+|-- skills/           # تعریف گردش‌کارها و دانش حوزه‌ای
+|   |-- coding-standards/           # بهترین روش‌های هر زبان
+|   |-- clickhouse-io/              # تحلیل، پرس‌وجو و مهندسی داده ClickHouse
+|   |-- backend-patterns/           # الگوهای API، پایگاه داده و cache
+|   |-- frontend-patterns/          # الگوهای React و Next.js
+|   |-- frontend-slides/            # ساخت ارائه HTML و تبدیل PPTX به ارائه وب
+|   |-- article-writing/            # نگارش متن بلند با لحن ارائه‌شده، بدون لحن عمومی هوش مصنوعی
+|   |-- content-engine/             # محتوای شبکه‌های اجتماعی چندسکویی و بازآفرینی محتوا
+|   |-- market-research/            # پژوهش بازار، رقبا و سرمایه‌گذاران همراه با ارجاع به منابع
+|   |-- osint-investigation/        # روش‌شناسی OSINT: فرضیه‌های رقیب، ابطال، بررسی بصری و شواهد
+|   |-- investor-materials/         # ارائه سرمایه‌گذاری، معرفی یک‌صفحه‌ای، یادداشت و مدل مالی
+|   |-- investor-outreach/          # ارتباط شخصی‌سازی‌شده برای جذب سرمایه و پیگیری
+|   |-- continuous-learning/        # استخراج الگو با hook توقف در نسخه قدیمی ۱
+|   |-- continuous-learning-v2/     # یادگیری مبتنی بر غریزه همراه با امتیاز اطمینان
+|   |-- iterative-retrieval/        # پالایش تدریجی زمینه برای عامل‌های فرعی
+|   |-- strategic-compact/          # پیشنهادهای فشرده‌سازی دستی (راهنمای مفصل)
+|   |-- tdd-workflow/               # روش‌شناسی توسعه آزمون‌محور
+|   |-- security-review/            # چک‌لیست امنیت
+|   |-- eval-harness/               # ارزیابی حلقه راستی‌آزمایی (راهنمای مفصل)
+|   |-- verification-loop/          # راستی‌آزمایی پیوسته (راهنمای مفصل)
+|   |-- videodb/                    # ویدئو و صوت: ورود، جست‌وجو، ویرایش، تولید و پخش
+|   |-- golang-patterns/            # اصطلاحات و بهترین روش‌های Go
+|   |-- golang-testing/             # الگوهای آزمون Go، TDD و معیارسنجی
+|   |-- cpp-coding-standards/       # استانداردهای C++ بر پایه C++ Core Guidelines
+|   |-- cpp-testing/                # آزمون C++ با GoogleTest و CMake/CTest
+|   |-- django-patterns/            # الگوهای Django، مدل‌ها و viewها
+|   |-- django-security/            # بهترین روش‌های امنیت Django
+|   |-- django-tdd/                 # گردش‌کار TDD در Django
+|   |-- django-verification/        # حلقه‌های راستی‌آزمایی Django
+|   |-- laravel-patterns/           # الگوهای معماری Laravel
+|   |-- laravel-security/            # بهترین روش‌های امنیت Laravel
+|   |-- laravel-tdd/                # گردش‌کار TDD در Laravel
+|   |-- laravel-verification/       # حلقه‌های راستی‌آزمایی Laravel
+|   |-- python-patterns/            # اصطلاحات و بهترین روش‌های Python
+|   |-- python-testing/             # آزمون Python با pytest
+|   |-- quarkus-patterns/           # الگوهای Java Quarkus
+|   |-- quarkus-security/           # امنیت Quarkus
+|   |-- quarkus-tdd/                # TDD در Quarkus
+|   |-- quarkus-verification/       # راستی‌آزمایی Quarkus
+|   |-- rails-patterns/             # الگوهای معماری Rails
+|   |-- rails-security/             # روش‌های امنیت Rails
+|   |-- springboot-patterns/        # الگوهای Java Spring Boot
+|   |-- springboot-security/        # امنیت Spring Boot
+|   |-- springboot-tdd/             # TDD در Spring Boot
+|   |-- springboot-verification/    # راستی‌آزمایی Spring Boot
+|   |-- configure-ecc/              # Wizard تعاملی نصب
+|   |-- security-scan/              # یکپارچه‌سازی ممیز امنیتی AgentShield
+|   |-- issue-review/               # بازبینی issue در GitHub: راستی‌آزمایی، حذف تکرار، شدت و پیش‌نویس پاسخ
+|   |-- java-coding-standards/      # استانداردهای کدنویسی Java
+|   |-- jpa-patterns/               # الگوهای JPA/Hibernate
+|   |-- postgres-patterns/          # الگوهای بهینه‌سازی PostgreSQL
+|   |-- nutrient-document-processing/ # پردازش سند با API مربوط به Nutrient
+|   |-- database-migrations/        # الگوهای مهاجرت (Prisma، Drizzle، Django، Go)
+|   |-- api-design/                 # طراحی REST API، صفحه‌بندی و پاسخ خطا
+|   |-- deployment-patterns/        # CI/CD، Docker، بررسی سلامت و بازگشت نسخه
+|   |-- docker-patterns/            # Docker Compose، شبکه، volume و امنیت کانتینر
+|   |-- e2e-testing/                # الگوهای Playwright E2E و Page Object Model
+|   |-- content-hash-cache-pattern/ # cache پردازش فایل بر پایه هش محتوای SHA-256
+|   |-- cost-aware-llm-pipeline/    # بهینه‌سازی هزینه LLM، مسیریابی مدل و ردیابی بودجه
+|   |-- regex-vs-llm-structured-text/ # چارچوب تصمیم‌گیری: regex یا LLM برای تجزیه متن
+|   |-- swift-actor-persistence/    # ذخیره‌سازی امن Swift در برابر رقابت رشته‌ها با actorها
+|   |-- swift-protocol-di-testing/  # تزریق وابستگی مبتنی بر protocol برای آزمون‌پذیری Swift
+|   |-- search-first/               # گردش‌کار پژوهش پیش از کدنویسی
+|   |-- skill-stocktake/            # ممیزی کیفیت مهارت‌ها و فرمان‌ها
+|   |-- liquid-glass-design/        # سیستم طراحی Liquid Glass در iOS 26
+|   |-- foundation-models-on-device/ # LLM اپل روی دستگاه با FoundationModels
+|   |-- swift-concurrency-6-2/      # هم‌روندی قابل‌دسترس Swift 6.2
+|   |-- mle-workflow/               # قراردادهای داده ML عملیاتی، ارزیابی، استقرار و پایش
+|   |-- perl-patterns/              # اصطلاحات و بهترین روش‌های مدرن Perl 5.36+
+|   |-- perl-security/              # الگوهای امنیت Perl، حالت taint و I/O امن
+|   |-- perl-testing/               # TDD در Perl با Test2::V0، prove و Devel::Cover
+|   |-- autonomous-loops/           # الگوهای حلقه خودکار: خط لوله ترتیبی، حلقه PR و هماهنگ‌سازی DAG
+|   |-- plankton-code-quality/      # اعمال کیفیت کد هنگام نوشتن با hookهای Plankton
+|   |-- codehealth-mcp/             # مهارت اختیاری MCP برای Code Health از CodeScene
+|   |-- docs/examples/project-guidelines-template.md  # قالب دستورالعمل‌های اختصاصی پروژه
+|
+|-- commands/         # سازگاری ورودی‌های slash نگهداری‌شده؛ مهارت‌ها را ترجیح دهید
+|   |-- plan.md             # /plan - برنامه‌ریزی پیاده‌سازی
+|   |-- code-review.md      # /code-review - بازبینی کیفیت
+|   |-- issue-review.md     # /issue-review - بازبینی issue در GitHub
+|   |-- build-fix.md        # /build-fix - رفع خطاهای ساخت
+|   |-- refactor-clean.md   # /refactor-clean - حذف کد مرده
+|   |-- quality-gate.md     # /quality-gate - دروازه راستی‌آزمایی
+|   |-- learn.md            # /learn - استخراج الگوها در میانه نشست (راهنمای مفصل)
+|   |-- learn-eval.md       # /learn-eval - استخراج، ارزیابی و ذخیره الگوها
+|   |-- checkpoint.md       # /checkpoint - ذخیره وضعیت راستی‌آزمایی (راهنمای مفصل)
+|   |-- setup-pm.md         # /setup-pm - پیکربندی مدیر بسته
+|   |-- go-review.md        # /go-review - بازبینی کد Go
+|   |-- go-test.md          # /go-test - گردش‌کار TDD در Go
+|   |-- go-build.md         # /go-build - رفع خطاهای ساخت Go
+|   |-- skill-create.md     # /skill-create - تولید مهارت از تاریخچه Git
+|   |-- instinct-status.md  # /instinct-status - مشاهده غریزه‌های آموخته‌شده
+|   |-- instinct-import.md  # /instinct-import - واردکردن غریزه‌ها
+|   |-- instinct-export.md  # /instinct-export - صادرکردن غریزه‌ها
+|   |-- evolve.md           # /evolve - خوشه‌بندی غریزه‌ها در قالب مهارت
+|   |-- prune.md            # /prune - حذف غریزه‌های در انتظار منقضی‌شده
+|   |-- pm2.md              # /pm2 - مدیریت چرخه عمر سرویس PM2
+|   |-- multi-plan.md       # /multi-plan - تجزیه وظیفه بین چند عامل
+|   |-- multi-execute.md    # /multi-execute - گردش‌کار هماهنگ‌شده چندعاملی
+|   |-- multi-backend.md    # /multi-backend - هماهنگ‌سازی چند سرویس backend
+|   |-- multi-frontend.md   # /multi-frontend - هماهنگ‌سازی چند سرویس frontend
+|   |-- multi-workflow.md   # /multi-workflow - گردش‌کارهای عمومی چندسرویسی
+|   |-- sessions.md         # /sessions - مدیریت تاریخچه نشست
+|   |-- test-coverage.md    # /test-coverage - تحلیل پوشش آزمون
+|   |-- update-docs.md      # /update-docs - به‌روزرسانی مستندات
+|   |-- update-codemaps.md  # /update-codemaps - به‌روزرسانی نقشه‌های کد
+|   |-- python-review.md    # /python-review - بازبینی کد Python
+|-- legacy-command-shims/   # بایگانی اختیاری شِم‌های بازنشسته مانند /tdd و /eval
+|   |-- tdd.md              # /tdd - مهارت tdd-workflow را ترجیح دهید
+|   |-- e2e.md              # /e2e - مهارت e2e-testing را ترجیح دهید
+|   |-- eval.md             # /eval - مهارت eval-harness را ترجیح دهید
+|   |-- verify.md           # /verify - مهارت verification-loop را ترجیح دهید
+|   |-- orchestrate.md      # /orchestrate - dmux-workflows یا multi-workflow را ترجیح دهید
+|
+|-- rules/            # دستورالعمل‌های همیشگی (در ~/.claude/rules/ecc/ کپی کنید)
+|   |-- README.md            # نمای کلی ساختار و راهنمای نصب
+|   |-- common/              # اصول مستقل از زبان
+|   |   |-- coding-style.md    # تغییرناپذیری و سازمان‌دهی فایل‌ها
+|   |   |-- git-workflow.md    # قالب commit و فرایند PR
+|   |   |-- testing.md         # TDD و الزام پوشش ۸۰٪
+|   |   |-- performance.md     # انتخاب مدل و مدیریت زمینه
+|   |   |-- patterns.md        # الگوهای طراحی و پروژه‌های اسکلت
+|   |   |-- hooks.md           # معماری hook و TodoWrite
+|   |   |-- agents.md          # زمان واگذاری کار به عامل‌های فرعی
+|   |   |-- security.md        # بررسی‌های امنیتی اجباری
+|   |-- typescript/          # ویژه TypeScript/JavaScript
+|   |-- python/              # ویژه Python
+|   |-- golang/              # ویژه Go
+|   |-- swift/               # ویژه Swift
+|   |-- php/                 # ویژه PHP
+|   |-- arkts/               # ویژه HarmonyOS / ArkTS
+|
+|-- hooks/            # خودکارسازی‌های مبتنی بر محرک
+|   |-- README.md                 # مستندات hook، دستورالعمل‌ها و راهنمای سفارشی‌سازی
+|   |-- hooks.json                # پیکربندی همه hookها (PreToolUse، PostToolUse، Stop و غیره)
+|   |-- memory-persistence/       # hookهای چرخه عمر نشست (راهنمای مفصل)
+|   |-- strategic-compact/        # پیشنهادهای فشرده‌سازی (راهنمای مفصل)
+|
+|-- scripts/          # اسکریپت‌های Node.js چندسکویی
+|   |-- lib/                     # ابزارهای مشترک
+|   |   |-- utils.js             # ابزارهای چندسکویی فایل/مسیر/سیستم
+|   |   |-- package-manager.js   # تشخیص و انتخاب مدیر بسته
+|   |-- hooks/                   # پیاده‌سازی hookها
+|   |   |-- session-start.js     # بارگذاری زمینه هنگام شروع نشست
+|   |   |-- session-end.js       # ذخیره وضعیت هنگام پایان نشست
+|   |   |-- pre-compact.js       # ذخیره وضعیت پیش از فشرده‌سازی
+|   |   |-- suggest-compact.js   # پیشنهادهای فشرده‌سازی راهبردی
+|   |   |-- context-gate.js      # دروازه اختیاری checkpoint و راه‌اندازی مجدد در ۹۰٪ زمینه (ECC_CONTEXT_GATE_MODE=enforce؛ حالت پیش‌فرض توصیه‌ای است)
+|   |   |-- evaluate-session.js  # استخراج الگوها از نشست‌ها
+|   |-- setup-package-manager.js # راه‌اندازی تعاملی مدیر بسته
+|
+|-- tests/            # مجموعه آزمون‌ها
+|   |-- lib/                     # آزمون‌های کتابخانه
+|   |-- hooks/                   # آزمون‌های hook
+|   |-- run-all.js               # اجرای همه آزمون‌ها
+|
+|-- contexts/         # زمینه‌های تزریق پویای system prompt (راهنمای مفصل)
+|   |-- dev.md              # زمینه حالت توسعه
