@@ -1928,3 +1928,182 @@ Duplicate hooks file detected: ./hooks/hooks.json resolves to already-loaded fil
 
 **تاریخچه:** این موضوع باعث چرخه‌های تکراری اصلاح/بازگشت در این مخزن شده است ([#29](https://github.com/affaan-m/ECC/issues/29)، [#52](https://github.com/affaan-m/ECC/issues/52)، [#103](https://github.com/affaan-m/ECC/issues/103)). رفتار میان نسخه‌های Claude Code تغییر کرد و باعث سردرگمی شد. اکنون یک آزمون رگرسیون وجود دارد تا از بازگشت دوباره این مشکل جلوگیری کند.
 </details>
+
+
+</details>
+
+## امنیت
+
+ECC را فقط از منابع رسمی نصب کنید:
+
+- مخزن GitHub: https://github.com/affaan-m/ECC
+- افزونه Claude Code: ecc@ecc
+- بسته‌های npm: [ecc-universal](https://www.npmjs.com/package/ecc-universal) و [ecc-agentshield](https://www.npmjs.com/package/ecc-agentshield)
+- برنامه GitHub: https://github.com/apps/ecc-tools
+- وب‌سایت: https://ecc.tools
+
+یک پروژه را با فایل اجرایی AgentShield که از قبل نصب و بازبینی شده است اسکن کنید (بخش [منشأ runner](#agentshield-runner-provenance) را ببینید):
+
+~~~bash
+agentshield scan --path .
+~~~
+
+- **گزارش آسیب‌پذیری:** از فرایند خصوصی در [SECURITY.md](SECURITY.md) استفاده کنید (گزارش خصوصی آسیب‌پذیری در GitHub). لطفاً برای گزارش‌های امنیتی issue عمومی باز نکنید.
+- **محافظ‌های داخلی:** GateGuard فرمان‌های مخرب shell (از جمله rm، git checkout با force/path و find -exec مخرب) را پیش از اجرا کنترل می‌کند؛ اسکنر IOC زنجیره تأمین در CI اجرا می‌شود؛ و AgentShield سطح‌های عامل، hook، MCP، مجوز و اسرار شما را ممیزی می‌کند (/security-scan).
+
+<details>
+<summary><strong>Hookها، سرورهای MCP و کنترل‌های زمینه</strong></summary>
+
+Hookها می‌توانند فرمان‌های shell اجرا کنند، سرورهای MCP می‌توانند اعتبارنامه نگه دارند و دستورالعمل‌های پروژه می‌توانند وارد زمینه عامل شوند. هر سه را پیکربندی اجرایی در نظر بگیرید.
+
+پس از نصب افزونه، فایل خام hooks/hooks.json را در ~/.claude/settings.json کپی نکنید. نسخه‌های جدید Claude Code، hookهای افزونه را خودکار بارگذاری می‌کنند و یک نسخه دوم می‌تواند باعث اجرای دوباره آن‌ها شود.
+
+برای غیرفعال‌کردن زمان اجرای سرورهای MCP در Claude Code از /mcp استفاده کنید؛ Claude Code این انتخاب‌ها را در ~/.claude.json پایدار نگه می‌دارد.
+
+ECC_DISABLED_MCPS یک فیلتر نصب/همگام‌سازی ECC است، نه کلید روشن/خاموش زنده Claude Code.
+
+اگر زمینه سنگین شده است، /context-budget را اجرا کنید، قواعد غیرضروری را حذف و سرورهای MCP بلااستفاده را غیرفعال کنید. راهنمای [بهینه‌سازی توکن](docs/token-optimization.md) را ببینید.
+</details>
+
+منابع امنیتی:
+
+- [سیاست امنیتی](SECURITY.md)
+- [راهنمای امنیت](./the-security-guide.md)
+- [سیاست اتصال‌دهنده MCP](docs/MCP-CONNECTOR-POLICY.md)
+- [پاسخ به رخداد زنجیره تأمین](docs/security/supply-chain-incident-response.md)
+
+## ابزارهای اکوسیستم
+
+<details>
+<summary><strong>Skill Creator: تولید مهارت از تاریخچه Git</strong></summary>
+
+دو روش برای تولید مهارت از مخزن شما وجود دارد:
+
+### گزینه A: تحلیل محلی (داخلی)
+
+برای تحلیل محلی بدون سرویس خارجی از فرمان /skill-create استفاده کنید:
+
+~~~bash
+/skill-create                    # تحلیل مخزن فعلی
+/skill-create --instincts        # همچنین غریزه‌هایی برای continuous-learning-v2 تولید می‌کند
+~~~
+
+این فرمان تاریخچه Git شما را به‌صورت محلی تحلیل می‌کند و فایل‌های SKILL.md می‌سازد.
+
+### گزینه B: برنامه GitHub (پیشرفته)
+
+برای قابلیت‌های پیشرفته (بیش از ۱۰هزار commit، PR خودکار و اشتراک‌گذاری تیمی):
+
+[نصب برنامه ECC Tools در GitHub](https://github.com/apps/ecc-tools) | [ecc.tools](https://ecc.tools)
+
+~~~bash
+# روی هر issue نظر بگذارید:
+/ecc-tools analyze
+~~~
+
+هر دو گزینه موارد زیر را ایجاد می‌کنند:
+- **فایل‌های SKILL.md:** مهارت‌های آماده استفاده برای محیط عامل فعال
+- **مجموعه‌های غریزه:** برای continuous-learning-v2
+- **استخراج الگو:** یادگیری از تاریخچه commitهای شما
+</details>
+
+<details>
+<summary><strong>AgentShield: ممیز امنیتی پیکربندی عامل‌ها</strong></summary>
+
+> ساخته‌شده در هکاتون Claude Code (Cerebral Valley x Anthropic، فوریه ۲۰۲۶). دارای ۱۲۸۲ آزمون، پوشش ۹۸٪ و ۱۰۲ قاعده تحلیل ایستا.
+
+پیکربندی عامل خود را از نظر آسیب‌پذیری، پیکربندی نادرست و خطرهای تزریق اسکن کنید.
+
+<a id="agentshield-runner-provenance"></a>
+**منشأ runner:** این فرمان‌ها به فایل اجرایی AgentShield نیاز دارند که از قبل از بسته ecc-agentshield نصب و بازبینی شده باشد. [بسته رسمی](https://www.npmjs.com/package/ecc-agentshield) CLI با نام agentshield را مستند می‌کند. نسخه انتخاب‌شده، منبع بازبینی‌شده و یکپارچگی تأییدشده بسته را در سوابق نصب خود ثبت کنید. انتشار در registry به‌تنهایی ممیزی را اثبات نمی‌کند؛ ECC در اینجا نسخه ثابت و ممیزی‌شده AgentShield ارائه نمی‌کند. دانلود یک‌باره و بدون نسخه را جایگزین آن نکنید. /security-scan راهنمای گردش‌کار است و همین پیش‌نیاز runner را دارد.
+
+~~~bash
+# فقط پوشه پروژه موردنظر را اسکن کنید
+agentshield scan --path .
+
+# اصلاح خودکار موارد ایمن
+agentshield scan --path . --fix
+
+# تحلیل عمیق با سه عامل Opus 4.6
+agentshield scan --path . --opus --stream
+
+# تولید پیکربندی امن از ابتدا
+agentshield init
+~~~
+
+**موارد اسکن‌شده:** CLAUDE.md، settings.json، پیکربندی‌های MCP، hookها، تعریف عامل‌ها و مهارت‌ها در پنج دسته: شناسایی اسرار (۱۴ الگو)، ممیزی مجوزها، تحلیل تزریق hook، پروفایل‌سازی ریسک سرور MCP و بازبینی پیکربندی عامل.
+
+**پرچم --opus** سه عامل Claude Opus 4.6 را در یک خط لوله red-team/blue-team/auditor اجرا می‌کند. مهاجم زنجیره‌های سوءاستفاده را پیدا می‌کند، مدافع حفاظت‌ها را ارزیابی می‌کند و ممیز هر دو را در یک ارزیابی ریسک اولویت‌بندی‌شده ترکیب می‌کند. این استدلال خصمانه است، نه صرفاً تطبیق الگو.
+
+**قالب‌های خروجی:** ترمینال (درجه‌بندی رنگی A تا F)، JSON (خط لوله‌های CI)، Markdown و HTML. برای یافته‌های بحرانی، کد خروجی ۲ صادر می‌شود تا در دروازه‌های ساخت استفاده شود.
+
+برای اجرای آن در Claude Code از /security-scan استفاده کنید یا آن را با [GitHub Action](https://github.com/affaan-m/agentshield) به CI اضافه کنید.
+
+[GitHub](https://github.com/affaan-m/agentshield) | [npm](https://www.npmjs.com/package/ecc-agentshield)
+</details>
+
+<details>
+<summary><strong>یادگیری پیوسته نسخه ۲: غریزه‌ها</strong></summary>
+
+سامانه یادگیری مبتنی بر غریزه، الگوهای شما را به‌صورت خودکار یاد می‌گیرد:
+
+~~~bash
+/instinct-status        # نمایش غریزه‌های آموخته‌شده همراه با اطمینان
+/instinct-import <file> # واردکردن غریزه‌ها از دیگران
+/instinct-export        # صادرکردن غریزه‌ها برای اشتراک‌گذاری
+/evolve                 # خوشه‌بندی غریزه‌های مرتبط در قالب مهارت
+~~~
+
+برای مستندات کامل، skills/continuous-learning-v2/ را ببینید. پوشه continuous-learning/ را فقط زمانی نگه دارید که عمداً گردش‌کار قدیمی v1 مبتنی بر hook توقف و مهارت آموخته‌شده را می‌خواهید.
+</details>
+
+## عیب‌یابی
+
+<details>
+<summary><strong>ECC دو بار ظاهر می‌شود یا hookها دوبار اجرا می‌شوند</strong></summary>
+
+علت معمول، نصب افزونه Claude و سپس اجرای ./install.sh --profile full روی همان نصب است.
+
+۱. نصب افزونه Claude Code را حذف کنید.
+۲. از checkout مربوط به ECC، node scripts/ecc.js uninstall --dry-run را اجرا کنید.
+۳. پوشه‌های قواعد اضافی را که دستی کپی کرده‌اید و دیگر نمی‌خواهید حذف کنید.
+۴. فقط یک‌بار و با یک مسیر نصب مجدد انجام دهید.
+
+برای بررسی‌های ویژه hook، [README مربوط به hookها](hooks/README.md) را ببینید.
+</details>
+
+<details>
+<summary><strong>Hookهای من کار نمی‌کنند / خطاهای "Duplicate hooks file"</strong></summary>
+
+**فیلد hooks را به .claude-plugin/plugin.json اضافه نکنید.** Claude Code نسخه 2.1 به بعد، hooks/hooks.json را از افزونه‌های نصب‌شده به‌صورت خودکار بارگذاری می‌کند. تعریف صریح آن باعث خطاهای تشخیص تکراری می‌شود. [#29](https://github.com/affaan-m/ECC/issues/29)، [#52](https://github.com/affaan-m/ECC/issues/52) و [#103](https://github.com/affaan-m/ECC/issues/103) را ببینید.
+</details>
+
+<details>
+<summary><strong>Marketplace در Codex نصب می‌شود اما مهارت‌ها بارگذاری نمی‌شوند</strong></summary>
+
+بررسی cache را از یک checkout مربوط به ECC اجرا کنید:
+
+~~~bash
+node scripts/codex/check-plugin-cache.js
+~~~
+
+اگر ارجاع‌های والد حل‌نشده گزارش شدند، cache بومی را با codex plugin marketplace upgrade ecc تازه‌سازی کنید، دوباره codex plugin add ecc@ecc را اجرا کنید و Codex را راه‌اندازی مجدد کنید. ثبت در codex plugin list ورودی marketplace را تأیید می‌کند، درحالی‌که بررسی cache اطمینان می‌دهد manifest نصب‌شده می‌تواند مهارت‌ها، پیکربندی MCP و دارایی‌ها را پیدا کند. فقط زمانی از bash scripts/sync-ecc-to-codex.sh استفاده کنید که عمداً به مسیر سازگاری قدیمی مبتنی بر پیکربندی کپی‌شده نیاز دارید.
+
+اگر Codex نسخه 0.164.0 پس از نصب وابستگی‌های hook در cache خطای unsupported plugin entry type گزارش کرد، [روش وابستگی زمان اجرا در cache محلی](.codex-plugin/README.md#runtime-dependencies-and-codex-01640-cache-checks) را ببینید. این روش بدون غیرفعال‌کردن بررسی اعتماد hook در Codex، از پیوندهای اجرایی npm اجتناب می‌کند.
+</details>
+
+پاسخ‌های بیشتر: [TROUBLESHOOTING.md](TROUBLESHOOTING.md) حافظه، hookها، نصب، عملکرد و پیام‌های خطای رایج را پوشش می‌دهد. [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md) راهکارهای موقت برای باگ‌های باز Claude Code را پیگیری می‌کند.
+
+## اجرای آزمون‌ها
+
+این افزونه شامل مجموعه آزمون جامع است:
+
+~~~bash
+# اجرای همه آزمون‌ها
+node tests/run-all.js
+
+# اجرای فایل‌های آزمون جداگانه
+node tests/lib/utils.test.js
+node tests/lib/package-manager.test.js
+node tests/hooks/hooks.test.js
+~~~
