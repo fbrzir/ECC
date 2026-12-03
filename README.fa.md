@@ -361,3 +361,172 @@ codex plugin marketplace add affaan-m/ECC
 codex plugin add ecc@ecc
 codex plugin list --json
 ~~~
+
+
+~~~bash
+node scripts/codex/check-plugin-cache.js
+~~~
+
+هر دو فرمان افزودن، idempotent هستند. برای تازه‌سازی بعدی، codex plugin marketplace upgrade ecc و سپس codex plugin add ecc@ecc را اجرا کنید. Codex یک وضعیت افزونه فعال را در CODEX_HOME فعال نگه می‌دارد؛ برخلاف Claude محدوده‌های user، project و local ارائه نمی‌کند. Hookهای بومی آن به تصمیم صریح درباره اعتماد نیاز دارند و از چهار پروفایل hook مربوط به Claude استفاده نمی‌کنند. درون Codex، برای گردش‌کار راهنمایی‌شده و آگاه از ارائه‌دهنده، فرمان $configure-ecc را اجرا کنید.
+
+مسیر قدیمی scripts/sync-ecc-to-codex.sh یک گزینه سازگاری منسوخ‌شده برای کاربرانی است که عمداً به پیکربندی کپی و ادغام‌شده در ~/.codex نیاز دارند؛ برای افزونه بومی لازم نیست. اجرای جدید همگام‌سازی، یک manifest مالکیت می‌نویسد تا پاک‌سازی بتواند فایل‌های کاربر را که تغییر کرده‌اند حفظ کند. ابتدا Codex را یک‌بار اجرا کنید تا ~/.codex/config.toml ایجاد شود، سپس:
+
+~~~bash
+git clone https://github.com/affaan-m/ECC.git
+cd ECC
+npm install
+bash scripts/sync-ecc-to-codex.sh
+~~~
+
+برای بررسی یا حذف این لایه قدیمی، بدون دست‌زدن به گفتگوهای Codex یا cache افزونه‌های بومی:
+
+~~~bash
+node scripts/ecc.js uninstall --legacy-codex-sync --dry-run
+node scripts/ecc.js uninstall --legacy-codex-sync
+~~~
+
+نصب‌هایی که پیش از manifest انجام شده‌اند با احتیاط مدیریت می‌شوند: ECC بلوک علامت‌گذاری‌شده AGENTS.md را حذف می‌کند، اما فایل‌های کپی‌شده‌ای را که مالکیتشان قابل اثبات نیست حفظ می‌کند و آن‌ها را برای بازبینی گزارش می‌دهد.
+
+همچنین می‌توانید مخزن ECC را مستقیماً در Codex باز کنید تا راه‌اندازی محلی پروژه انجام شود. Codex فایل AGENTS.md در ریشه و پیکربندی مورد اعتماد پروژه در .codex/ را بدون همگام‌سازی سراسری می‌خواند. افزونه بومی marketplace را روی گردش‌کار همگام‌سازی نصب نکنید.
+
+برای راهنمای ناوبری مخزن، مالکیت سطح‌ها و بسته‌بندی تفاوت‌های PR، [نقشه ناوبری ECC برای Codex](docs/CODEX-NAVIGATION-GUIDE.md) را بخوانید. برای جزئیات چرخه عمر بومی، یادداشت‌های [افزونه .codex](.codex-plugin/README.md) را ببینید.
+
+### Qoder CLI و محیط توسعه یکپارچه
+
+ECC یک افزونه بومی Qoder ارائه می‌کند که از مهارت‌ها و عامل‌های مرجع، ۹۵ شِم فرمان قدیمی و تعریف MCP ثابت‌شده chrome-devtools دوباره استفاده می‌کند. از یک checkout بازبینی‌شده، آن را با Qoder CLI اعتبارسنجی و نصب کنید:
+
+~~~bash
+qoder plugins validate . --strict
+qoder plugins install .
+qoder plugins list
+~~~
+
+برای Qoder IDE، یک فایل ZIP از ریشه مخزن بارگذاری کنید. ریشه ZIP باید .qoder-plugin/ را همراه با skills/، agents/، commands/، hooks/، scripts/ و .mcp.json دربر داشته باشد؛ بارگذاری فقط پوشه manifest یا یک فایل SKILL.md منابع لازم را حذف می‌کند.
+
+نیازمندی عمومی Node.js 18+ برای محیط اجرای hookهای غیرتعاملی Qoder نیز اعمال می‌شود. سرور MCP در نخستین استفاده به npx و دسترسی شبکه نیاز دارد. Qoder یک راه‌اندازی SessionStart مشترک، بازبینی‌شده و چندسکویی با استفاده از QODER_PLUGIN_ROOT و آرگومان‌های به‌شکل exec دریافت می‌کند. ECC کل پروفایل hookهای Claude را به Qoder کپی نمی‌کند: hookهای مسدودکننده ابزار، کارهای ناهمگام stop و matcherهای مختص Claude خارج از این یکپارچه‌سازی بومی اولیه باقی می‌مانند. مرز دقیق را در یادداشت‌های [.qoder-plugin](.qoder-plugin/README.md) ببینید.
+
+### سایر عامل‌ها و ویرایشگرها
+
+<details>
+<summary><strong>Cursor، OpenCode، Gemini، Zed، Antigravity، Qwen، Hermes، OpenClaw، Kimi، Mistral Vibe، CodeBuddy، JoyCode، Copilot</strong></summary>
+
+ECC را فقط یک‌بار Clone کنید، سپس مقصد متناسب با محیط عامل خود را انتخاب کنید:
+
+~~~bash
+git clone https://github.com/affaan-m/ECC.git
+cd ECC
+~~~
+
+| محیط عامل | نصب یا راه‌اندازی | توضیحات |
+|---|---|---|
+| Cursor | ./install.sh --profile minimal --target cursor | آداپتور محلی پروژه در .cursor/ |
+| OpenCode | npm install && npm run build:opencode && ./install.sh --profile full --target opencode --enable-hooks | پیش از نصب کامل، payload افزونه را می‌سازد |
+| Gemini CLI | ./install.sh --profile minimal --target gemini | پیکربندی محلی پروژه در .gemini/ |
+| Zed | ./install.sh --profile minimal --target zed | آداپتور محلی پروژه در .zed/ |
+| Antigravity (افزونه سراسری) | ./install.sh --target antigravity-home --profile core --enable-hooks | افزونه سراسری آزمایشی در ~/.gemini/config/plugins/ecc/ همراه با hookهای چرخه عمر · [راهنما](docs/ANTIGRAVITY-GUIDE.md) |
+| Antigravity (محلی پروژه) | ./install.sh --target antigravity --profile minimal | آداپتور محلی پروژه در .agents/ · [راهنما](docs/ANTIGRAVITY-GUIDE.md) |
+| Qwen CLI | ./install.sh --profile minimal --target qwen | [راهنمای Qwen](docs/QWEN-GUIDE.md) را ببینید |
+| Hermes | ./install.sh --profile minimal --target hermes | [راهنمای راه‌اندازی Hermes](docs/HERMES-SETUP.md) را ببینید |
+| OpenClaw | ./install.sh --profile minimal --target openclaw | نصب مدیریت‌شده در پوشه خانه |
+| Kimi Code CLI | ./install.sh --profile minimal --target kimi | نصب محلی پروژه در .kimi-code/ · [دریافت Kimi Code](https://www.kimi.ai/code?aff=ecc) |
+| Mistral Vibe | ./install.sh --target mistral-vibe --skills tdd-workflow | نصب محلی پروژه در .vibe/skills/ · [راهنمای Mistral Vibe](docs/MISTRAL-VIBE-GUIDE.md) |
+| CodeBuddy | ./install.sh --profile minimal --target codebuddy | نصب محلی پروژه در .codebuddy/ |
+| JoyCode | ./install.sh --profile minimal --target joycode | نصب محلی پروژه در .joycode/ |
+| GitHub Copilot | ./install.sh --profile full --target copilot | مهارت‌ها را در .github/skills/ و عامل‌ها را در .github/agents/ برای Copilot CLI نصب می‌کند |
+
+پشتیبانی GitHub Copilot از قبل در این مخزن گنجانده شده است. فایل .github/copilot-instructions.md لایه دستورالعمل را فراهم می‌کند، پوشه .github/prompts/ شامل promptهای قابل استفاده مجدد /plan، /tdd، /security-review، /build-fix و /refactor است و فایل .vscode/settings.json گزینه chat.promptFiles را فعال می‌کند. GitHub Copilot CLI همچنین زیرمجموعه .agents/skills/ را از یک Clone ساده و بدون راه‌اندازی کشف می‌کند؛ برای فهرست کامل کاتالوگ و عامل‌ها، بخش [پشتیبانی پلتفرم](#platform-support) را ببینید.
+
+برای محیط عاملی که مقصد بومی ECC ندارد، از [راهنمای تطبیق دستی](docs/MANUAL-ADAPTATION-GUIDE.md) استفاده کنید. این راهنما توضیح می‌دهد چگونه مجموعه کوچکی از مهارت‌ها و دستورالعمل‌های گردش‌کار ECC را به ابزارهای گفتگومحور منتقل کنید، بدون اینکه وانمود شود hookها یا کشف بومی مهارت در دسترس‌اند.
+
+Cursor تعریف عامل‌ها را در مسیر .cursor/agents/ecc-*.md نصب می‌کند. رفتار بارگذاری بومی Cursor ممکن است با نسخه‌های مختلف آن تغییر کند. ECC فایل AGENTS.md ریشه را در .cursor/ نصب نمی‌کند. آداپتور، زمینه Cursor را به قواعد و سطح‌های عامل بومی خودش محدود نگه می‌دارد.
+
+یادداشت‌های عمیق هر محیط عامل، از جمله برابری قابلیت‌ها، آداپتورهای hook و محدودیت‌ها، در بخش [پشتیبانی پلتفرم](#platform-support) در ادامه آمده‌اند.
+</details>
+
+## گزینه‌های پیشرفته نصب
+
+<details>
+<summary><strong>نصب با زمینه کم و بدون محیط اجرای hook</strong></summary>
+
+### مسیر زمینه کم / بدون hook
+
+وقتی می‌خواهید قواعد، عامل‌ها، فرمان‌ها، پیکربندی پلتفرم و گردش‌کارهای اصلی ECC را بدون hookهای زمان اجرا داشته باشید، از این روش استفاده کنید:
+
+~~~bash
+npx ecc-universal@2.2.3 install --profile minimal --target claude
+~~~
+
+معادل این فرمان از یک checkout سورس:
+
+~~~bash
+./install.sh --profile minimal --target claude
+~~~
+
+در Windows:
+
+~~~powershell
+.\install.ps1 --profile minimal --target claude
+~~~
+
+این پروفایل عمداً ماژول hooks-runtime را حذف می‌کند.
+
+نصب‌های دستی Claude هر مهارت را مستقیماً در ~/.claude/skills/<skill-name>/ (یا برای claude-project در .claude/skills/<skill-name>/) قرار می‌دهند تا Claude Code بتواند آن را کشف کند. هنگام ارتقای نصب دستی قدیمی ECC، نصب‌کننده فقط فایل‌های تو‌در‌توی skills/ecc/ را که در وضعیت نصب ECC ثبت شده‌اند منتقل می‌کند. اگر یک پوشه مهارت تخت متعلق به کاربر باشد، ECC آن را حفظ می‌کند، هشدار تداخل نمایش می‌دهد و هر نسخه مدیریت‌شده قدیمی‌تر را برای حذف امن بعدی همچنان ثبت می‌کند؛ بنابراین فایل‌های کاربر بازنویسی نمی‌شوند.
+
+برای پروفایل معمول core با hookهای غیرفعال:
+
+~~~bash
+./install.sh --profile core --without baseline:hooks --target claude
+./install.sh --profile core --no-hooks --target claude
+~~~
+
+اگر بعداً به hook runtime نیاز پیدا کردید، آن را اضافه کنید:
+
+~~~bash
+./install.sh --target claude --modules hooks-runtime --enable-hooks
+~~~
+
+هر نصبی که پروفایل یا ماژول‌های آن محیط اجرای hook را ایجاد کند، به تصمیم صریح نیاز دارد. اگر --enable-hooks یا --no-hooks را مشخص نکنید، نصب‌کننده توضیح می‌دهد hookها چه کاری انجام می‌دهند و پیش از نوشتن هر فایلی متوقف می‌شود. نصب‌کننده راهنمایی‌شده (ecc install --guided) این انتخاب را به‌صورت تعاملی می‌پرسد.
+</details>
+
+<details>
+<summary><strong>فقط مؤلفه‌های موردنیاز خود را انتخاب کنید</strong></summary>
+
+### ابتدا مؤلفه مناسب را پیدا کنید
+
+از مشاور بسته‌بندی‌شده بپرسید کدام مؤلفه‌ها با کار شما سازگارند:
+
+~~~bash
+node scripts/ecc.js consult "security reviews" --target claude
+~~~
+
+این فرمان مؤلفه‌های منطبق، پروفایل‌های مرتبط و فرمان‌های پیش‌نمایش/نصب را برمی‌گرداند. اگر می‌خواهید طرح دقیق فایل‌ها را بررسی کنید، پیش از نصب فرمان پیش‌نمایش را اجرا کنید.
+
+همچنین می‌توانید مهارت‌ها یا قابلیت‌های مشخصی نصب کنید:
+
+~~~bash
+./install.sh --target claude --skills tdd-workflow,security-review
+node scripts/ecc.js install --profile minimal --target claude --with capability:machine-learning
+~~~
+
+کپی دستی مؤلفه‌به‌مؤلفه نیز امکان‌پذیر است. هر مؤلفه کاملاً مستقل است:
+
+~~~bash
+# فقط عامل‌ها
+mkdir -p ~/.claude/agents
+cp agents/*.md ~/.claude/agents/
+
+# پوشه‌های قواعد (عمومی + مختص زبان)
+mkdir -p ~/.claude/rules/ecc
+cp -r rules/common ~/.claude/rules/ecc/
+cp -r rules/typescript ~/.claude/rules/ecc/   # پشته فناوری خود را انتخاب کنید
+
+# فقط مهارت‌های اصلی/عمومی (Claude Code مهارت‌ها را از فرزندان مستقیم
+# ~/.claude/skills بارگذاری می‌کند؛ نصب دستی را زیر ~/.claude/skills/ecc/ تو‌در‌تو نکنید)
+mkdir -p ~/.claude/skills
+cp -r .agents/skills/* ~/.claude/skills/
+cp -r skills/search-first ~/.claude/skills/
+
+# اختیاری: حفظ سازگاری فرمان‌های slash هنگام مهاجرت
+mkdir -p ~/.claude/commands
+cp commands/*.md ~/.claude/commands/
+~~~
