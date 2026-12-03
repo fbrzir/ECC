@@ -134,8 +134,8 @@
 
 <p dir="rtl" align="right">عامل شما می‌تواند کد بنویسد؛ اما <bdi dir="ltr">ECC</bdi> یک سیستم مهندسی هماهنگ و جعبه‌ابزار در اختیارش می‌گذارد: پیش از ساخت برنامه‌ریزی می‌کند، تغییرات را با آزمون می‌سنجد، کار خود را از یک زمینه تازه بازبینی می‌کند، موارد مهم را به خاطر می‌سپارد و موفقیت‌های تکرارشونده را به مهارت‌ها و گردش‌کارهای قابل استفاده مجدد تبدیل می‌کند.</p>
 
-~~~<bdi dir="ltr">text</bdi>
-<bdi dir="ltr">plan</bdi> -> <bdi dir="ltr">test</bdi> -> <bdi dir="ltr">implement</bdi> -> <bdi dir="ltr">review</bdi> -> <bdi dir="ltr">verify</bdi> -> <bdi dir="ltr">remember</bdi> -> <bdi dir="ltr">improve</bdi>
+~~~text
+plan -> test -> implement -> review -> verify -> remember -> improve
 ~~~
 
 <p dir="rtl" align="right">به‌جای اینکه این فرایند را در هر <bdi dir="ltr">prompt</bdi> از نو بسازید، آن را یک‌بار نصب می‌کنید و به بخشی از روش کار عامل خود تبدیل می‌کنید.</p>
@@ -201,8 +201,8 @@
 
 <p dir="rtl" align="right">برای راه‌اندازی افزونه <bdi dir="ltr">Claude Code</bdi>، به‌روزرسانی‌ها، تغییر محدوده نصب و تغییر پروفایل <bdi dir="ltr">hook</bdi>ها:</p>
 
-~~~<bdi dir="ltr">bash</bdi>
-<bdi dir="ltr">npx ecc-universal@2.2.3 setup</bdi>
+~~~bash
+npx ecc-universal@2.2.3 setup
 ~~~
 
 <h4 dir="rtl" align="right">راهنمای نخستین راه‌اندازی در <bdi dir="ltr">Windows</bdi></h4>
@@ -216,18 +216,18 @@
 <li dir="rtl" align="right">در دسترس بودن هر پیش‌نیاز را بررسی کنید:</li>
 </ol>
 
-~~~<bdi dir="ltr">powershell</bdi>
-<bdi dir="ltr">node</bdi> --<bdi dir="ltr">version</bdi>
-<bdi dir="ltr">git</bdi> --<bdi dir="ltr">version</bdi>
-<bdi dir="ltr">claude</bdi> --<bdi dir="ltr">version</bdi>
+~~~powershell
+node --version
+git --version
+claude --version
 ~~~
 
 <ol dir="rtl" align="right">
 <li dir="rtl" align="right">نصب‌کننده راهنمایی‌شده را اجرا کنید:</li>
 </ol>
 
-~~~<bdi dir="ltr">powershell</bdi>
-<bdi dir="ltr">npx ecc-universal@2.2.3 setup</bdi>
+~~~powershell
+npx ecc-universal@2.2.3 setup
 ~~~
 
 <ol dir="rtl" align="right">
@@ -239,8 +239,8 @@
 
 <p dir="rtl" align="right">اگر <bdi dir="ltr">npm</bdi> خطای نسخه یا <bdi dir="ltr">cache</bdi> گزارش کرد، پیش از تلاش دوباره نسخه موجود در <bdi dir="ltr">registry</bdi> را بررسی کنید:</p>
 
-~~~<bdi dir="ltr">bash</bdi>
-<bdi dir="ltr">npm view ecc-universal version</bdi>
+~~~bash
+npm view ecc-universal version
 ~~~
 
 <p dir="rtl" align="right"><bdi dir="ltr">ECC 2.2</bdi> همین راه‌اندازی راهنمایی‌شده را از طریق اجراکننده‌های بسته مدرن نیز پشتیبانی می‌کند:</p>
@@ -276,8 +276,8 @@
 
 <p dir="rtl" align="right">برای پیکربندی بیش از یک عامل کدنویسی در یک فرایند بازبینی‌شده، <bdi dir="ltr">Wizard</bdi> چندمحیطی را اجرا کنید:</p>
 
-~~~<bdi dir="ltr">bash</bdi>
-<bdi dir="ltr">npx ecc-universal@2.2.3 install</bdi> --<bdi dir="ltr">guided</bdi>
+~~~bash
+npx ecc-universal@2.2.3 install --guided
 ~~~
 
 <p dir="rtl" align="right">این ابزار به شما اجازه می‌دهد هر ترکیبی از <bdi dir="ltr">Claude Code</bdi>، <bdi dir="ltr">Codex</bdi> و <bdi dir="ltr">Kimi Code</bdi> را انتخاب کنید، کانال و مقصد نصب هرکدام را نشان می‌دهد، پیش از نخستین نوشتن همه انتخاب‌ها را بررسی می‌کند و یک تأیید نهایی می‌گیرد.</p>
@@ -303,26 +303,26 @@
 
 <p dir="rtl" align="right">برای خودکارسازی، همه انتخاب‌های مختص هر ارائه‌دهنده را صریح مشخص کنید:</p>
 
-~~~<bdi dir="ltr">bash</bdi>
-<bdi dir="ltr">npx ecc-universal@2.2.3 install</bdi> --<bdi dir="ltr">guided</bdi> \
-  --<bdi dir="ltr">harness claude</bdi> --<bdi dir="ltr">harness codex</bdi> --<bdi dir="ltr">harness kimi</bdi> \
-  --<bdi dir="ltr">claude-scope local</bdi> --<bdi dir="ltr">claude-hooks standard</bdi> \
-  --<bdi dir="ltr">profile core</bdi> --<bdi dir="ltr">yes</bdi>
+~~~bash
+npx ecc-universal@2.2.3 install --guided \
+  --harness claude --harness codex --harness kimi \
+  --claude-scope local --claude-hooks standard \
+  --profile core --yes
 ~~~
 
 <p dir="rtl" align="right">مسیر بومی راهنمایی‌شده <bdi dir="ltr">Codex</bdi> و مسیر مدیریت‌شده <bdi dir="ltr">Kimi</bdi> را پیش از هرگونه نوشتن بررسی کنید:</p>
 
-~~~<bdi dir="ltr">bash</bdi>
-<bdi dir="ltr">npx ecc-universal@2.2.3 install</bdi> --<bdi dir="ltr">guided</bdi> --<bdi dir="ltr">harness codex</bdi> --<bdi dir="ltr">dry-run</bdi>
-<bdi dir="ltr">npx ecc-universal@2.2.3 install</bdi> --<bdi dir="ltr">profile core</bdi> --<bdi dir="ltr">target kimi</bdi> --<bdi dir="ltr">dry-run</bdi>
+~~~bash
+npx ecc-universal@2.2.3 install --guided --harness codex --dry-run
+npx ecc-universal@2.2.3 install --profile core --target kimi --dry-run
 ~~~
 
 <p dir="rtl" align="right">فرمان‌های دیگری برای نام بسته نیز از طریق نام مستعار نسخه <bdi dir="ltr">2.2</bdi> در دسترس‌اند:</p>
 
-~~~<bdi dir="ltr">bash</bdi>
-<bdi dir="ltr">npx ecc-universal@2.2.3 consult</bdi> "<bdi dir="ltr">security reviews</bdi>" --<bdi dir="ltr">target claude</bdi>
-<bdi dir="ltr">npx ecc-universal@2.2.3 install</bdi> --<bdi dir="ltr">profile minimal</bdi> --<bdi dir="ltr">target claude</bdi> --<bdi dir="ltr">with capability:machine-learning</bdi>
-<bdi dir="ltr">npx ecc-universal@2.2.3 doctor</bdi> --<bdi dir="ltr">target kimi</bdi>
+~~~bash
+npx ecc-universal@2.2.3 consult "security reviews" --target claude
+npx ecc-universal@2.2.3 install --profile minimal --target claude --with capability:machine-learning
+npx ecc-universal@2.2.3 doctor --target kimi
 ~~~
 
 <p dir="rtl" align="right">از فرمان <bdi dir="ltr">npx ecc-install</bdi> --<bdi dir="ltr">profile minimal</bdi> --<bdi dir="ltr">target claude</bdi> استفاده نکنید: <bdi dir="ltr">ecc-install</bdi> نام یک فایل اجرایی درون <bdi dir="ltr">ecc-universal</bdi> است، نه یک بسته <bdi dir="ltr">npm</bdi> که جداگانه منتشر شده باشد.</p>
@@ -353,9 +353,9 @@
 
 <p dir="rtl" align="right">همچنین می‌توانید فرمان‌های بومی افزونه <bdi dir="ltr">Claude Code</bdi> را درون <bdi dir="ltr">Claude Code</bdi> اجرا کنید:</p>
 
-~~~<bdi dir="ltr">text</bdi>
-/<bdi dir="ltr">plugin marketplace add https://github.com/affaan-m/ECC</bdi>
-/<bdi dir="ltr">plugin install ecc@ecc</bdi>
+~~~text
+/plugin marketplace add https://github.com/affaan-m/ECC
+/plugin install ecc@ecc
 ~~~
 
 <p dir="rtl" align="right">مسیر بومی، مهارت‌ها، عامل‌ها، فرمان‌ها و <bdi dir="ltr">hook</bdi>های مدیریت‌شده افزونه <bdi dir="ltr">ECC</bdi> را نصب می‌کند. اگر این روش را انتخاب کردید، همین‌جا متوقف شوید. نصب دستی کامل دیگری را در <bdi dir="ltr">Claude Code</bdi> اجرا نکنید.</p>
@@ -366,12 +366,12 @@
 
 <p dir="rtl" align="right">افزونه‌های <bdi dir="ltr">Claude Code</bdi> نمی‌توانند <bdi dir="ltr">rules</bdi> را توزیع کنند؛ بنابراین فقط بسته‌های قواعدی را اضافه کنید که واقعاً نیاز دارید:</p>
 
-~~~<bdi dir="ltr">bash</bdi>
-<bdi dir="ltr">git clone https://github.com/affaan-m/ECC.git</bdi>
-<bdi dir="ltr">cd ECC</bdi>
-<bdi dir="ltr">mkdir</bdi> -<bdi dir="ltr">p</bdi> ~/.<bdi dir="ltr">claude/rules/ecc</bdi>
-<bdi dir="ltr">cp</bdi> -<bdi dir="ltr">R rules/common</bdi> ~/.<bdi dir="ltr">claude/rules/ecc/</bdi>
-<bdi dir="ltr">cp</bdi> -<bdi dir="ltr">R rules/typescript</bdi> ~/.<bdi dir="ltr">claude/rules/ecc/</bdi>  # <bdi dir="ltr">replace with your stack</bdi>
+~~~bash
+git clone https://github.com/affaan-m/ECC.git
+cd ECC
+mkdir -p ~/.claude/rules/ecc
+cp -R rules/common ~/.claude/rules/ecc/
+cp -R rules/typescript ~/.claude/rules/ecc/  # replace with your stack
 ~~~
 
 <p dir="rtl" align="right">با <bdi dir="ltr">rules/common</bdi> به‌همراه یک بسته زبان یا چارچوبی که واقعاً استفاده می‌کنید شروع کنید. اگر افزونه را نصب کرده‌اید، پس از آن ./<bdi dir="ltr">install.sh</bdi> --<bdi dir="ltr">profile full</bdi> را اجرا نکنید.</p>
@@ -381,18 +381,18 @@
 
 <p dir="rtl" align="right">مستقیماً این محتوا را به فایل ~/.<bdi dir="ltr">claude/settings.json</bdi> اضافه کنید:</p>
 
-~~~<bdi dir="ltr">json</bdi>
+~~~json
 {
-  "<bdi dir="ltr">extraKnownMarketplaces</bdi>": {
-    "<bdi dir="ltr">ecc</bdi>": {
-      "<bdi dir="ltr">source</bdi>": {
-        "<bdi dir="ltr">source</bdi>": "<bdi dir="ltr">github</bdi>",
-        "<bdi dir="ltr">repo</bdi>": "<bdi dir="ltr">affaan-m/ECC</bdi>"
+  "extraKnownMarketplaces": {
+    "ecc": {
+      "source": {
+        "source": "github",
+        "repo": "affaan-m/ECC"
       }
     }
   },
-  "<bdi dir="ltr">enabledPlugins</bdi>": {
-    "<bdi dir="ltr">ecc@ecc</bdi>": <bdi dir="ltr">true</bdi>
+  "enabledPlugins": {
+    "ecc@ecc": true
   }
 }
 ~~~
@@ -422,33 +422,33 @@
 
 <p dir="rtl" align="right">نسخه‌های فعلی <bdi dir="ltr">Codex</bdi> می‌توانند <bdi dir="ltr">ECC</bdi> را به‌عنوان یک افزونه بومی از <bdi dir="ltr">marketplace</bdi> مخزن نصب کنند. ورودی <bdi dir="ltr">marketplace</bdi> از ریشه مخزن استفاده می‌کند تا <bdi dir="ltr">cache</bdi> مربوط به <bdi dir="ltr">Codex</bdi>، <bdi dir="ltr">manifest</bdi> را همراه با همه مهارت‌ها، پیکربندی <bdi dir="ltr">MCP</bdi>، محیط اجرای <bdi dir="ltr">hook</bdi>ها، اسکریپت‌ها و دارایی‌های ارجاع‌شده دریافت کند:</p>
 
-~~~<bdi dir="ltr">bash</bdi>
-<bdi dir="ltr">codex plugin marketplace add affaan-m/ECC</bdi>
-<bdi dir="ltr">codex plugin add ecc@ecc</bdi>
-<bdi dir="ltr">codex plugin list</bdi> --<bdi dir="ltr">json</bdi>
+~~~bash
+codex plugin marketplace add affaan-m/ECC
+codex plugin add ecc@ecc
+codex plugin list --json
 ~~~
 
 
-~~~<bdi dir="ltr">bash</bdi>
-<bdi dir="ltr">node scripts/codex/check-plugin-cache.js</bdi>
+~~~bash
+node scripts/codex/check-plugin-cache.js
 ~~~
 
 <p dir="rtl" align="right">هر دو فرمان افزودن، <bdi dir="ltr">idempotent</bdi> هستند. برای تازه‌سازی بعدی، <bdi dir="ltr">codex plugin marketplace upgrade ecc</bdi> و سپس <bdi dir="ltr">codex plugin add ecc@ecc</bdi> را اجرا کنید. <bdi dir="ltr">Codex</bdi> یک وضعیت افزونه فعال را در <bdi dir="ltr">CODEX_HOME</bdi> فعال نگه می‌دارد؛ برخلاف <bdi dir="ltr">Claude</bdi> محدوده‌های <bdi dir="ltr">user</bdi>، <bdi dir="ltr">project</bdi> و <bdi dir="ltr">local</bdi> ارائه نمی‌کند. <bdi dir="ltr">Hook</bdi>های بومی آن به تصمیم صریح درباره اعتماد نیاز دارند و از چهار پروفایل <bdi dir="ltr">hook</bdi> مربوط به <bdi dir="ltr">Claude</bdi> استفاده نمی‌کنند. درون <bdi dir="ltr">Codex</bdi>، برای گردش‌کار راهنمایی‌شده و آگاه از ارائه‌دهنده، فرمان $<bdi dir="ltr">configure-ecc</bdi> را اجرا کنید.</p>
 
 <p dir="rtl" align="right">مسیر قدیمی <bdi dir="ltr">scripts/sync-ecc-to-codex.sh</bdi> یک گزینه سازگاری منسوخ‌شده برای کاربرانی است که عمداً به پیکربندی کپی و ادغام‌شده در ~/.<bdi dir="ltr">codex</bdi> نیاز دارند؛ برای افزونه بومی لازم نیست. اجرای جدید همگام‌سازی، یک <bdi dir="ltr">manifest</bdi> مالکیت می‌نویسد تا پاک‌سازی بتواند فایل‌های کاربر را که تغییر کرده‌اند حفظ کند. ابتدا <bdi dir="ltr">Codex</bdi> را یک‌بار اجرا کنید تا ~/.<bdi dir="ltr">codex/config.toml</bdi> ایجاد شود، سپس:</p>
 
-~~~<bdi dir="ltr">bash</bdi>
-<bdi dir="ltr">git clone https://github.com/affaan-m/ECC.git</bdi>
-<bdi dir="ltr">cd ECC</bdi>
-<bdi dir="ltr">npm install</bdi>
-<bdi dir="ltr">bash scripts/sync-ecc-to-codex.sh</bdi>
+~~~bash
+git clone https://github.com/affaan-m/ECC.git
+cd ECC
+npm install
+bash scripts/sync-ecc-to-codex.sh
 ~~~
 
 <p dir="rtl" align="right">برای بررسی یا حذف این لایه قدیمی، بدون دست‌زدن به گفتگوهای <bdi dir="ltr">Codex</bdi> یا <bdi dir="ltr">cache</bdi> افزونه‌های بومی:</p>
 
-~~~<bdi dir="ltr">bash</bdi>
-<bdi dir="ltr">node scripts/ecc.js uninstall</bdi> --<bdi dir="ltr">legacy-codex-sync</bdi> --<bdi dir="ltr">dry-run</bdi>
-<bdi dir="ltr">node scripts/ecc.js uninstall</bdi> --<bdi dir="ltr">legacy-codex-sync</bdi>
+~~~bash
+node scripts/ecc.js uninstall --legacy-codex-sync --dry-run
+node scripts/ecc.js uninstall --legacy-codex-sync
 ~~~
 
 <p dir="rtl" align="right">نصب‌هایی که پیش از <bdi dir="ltr">manifest</bdi> انجام شده‌اند با احتیاط مدیریت می‌شوند: <bdi dir="ltr">ECC</bdi> بلوک علامت‌گذاری‌شده <bdi dir="ltr">AGENTS.md</bdi> را حذف می‌کند، اما فایل‌های کپی‌شده‌ای را که مالکیتشان قابل اثبات نیست حفظ می‌کند و آن‌ها را برای بازبینی گزارش می‌دهد.</p>
@@ -461,10 +461,10 @@
 
 <p dir="rtl" align="right"><bdi dir="ltr">ECC</bdi> یک افزونه بومی <bdi dir="ltr">Qoder</bdi> ارائه می‌کند که از مهارت‌ها و عامل‌های مرجع، ۹۵ شِم فرمان قدیمی و تعریف <bdi dir="ltr">MCP</bdi> ثابت‌شده <bdi dir="ltr">chrome-devtools</bdi> دوباره استفاده می‌کند. از یک <bdi dir="ltr">checkout</bdi> بازبینی‌شده، آن را با <bdi dir="ltr">Qoder CLI</bdi> اعتبارسنجی و نصب کنید:</p>
 
-~~~<bdi dir="ltr">bash</bdi>
-<bdi dir="ltr">qoder plugins validate</bdi> . --<bdi dir="ltr">strict</bdi>
-<bdi dir="ltr">qoder plugins install</bdi> .
-<bdi dir="ltr">qoder plugins list</bdi>
+~~~bash
+qoder plugins validate . --strict
+qoder plugins install .
+qoder plugins list
 ~~~
 
 <p dir="rtl" align="right">برای <bdi dir="ltr">Qoder IDE</bdi>، یک فایل <bdi dir="ltr">ZIP</bdi> از ریشه مخزن بارگذاری کنید. ریشه <bdi dir="ltr">ZIP</bdi> باید .<bdi dir="ltr">qoder-plugin/</bdi> را همراه با <bdi dir="ltr">skills/</bdi>، <bdi dir="ltr">agents/</bdi>، <bdi dir="ltr">commands/</bdi>، <bdi dir="ltr">hooks/</bdi>، <bdi dir="ltr">scripts/</bdi> و .<bdi dir="ltr">mcp.json</bdi> دربر داشته باشد؛ بارگذاری فقط پوشه <bdi dir="ltr">manifest</bdi> یا یک فایل <bdi dir="ltr">SKILL.md</bdi> منابع لازم را حذف می‌کند.</p>
@@ -478,9 +478,9 @@
 
 <p dir="rtl" align="right"><bdi dir="ltr">ECC</bdi> را فقط یک‌بار <bdi dir="ltr">Clone</bdi> کنید، سپس مقصد متناسب با محیط عامل خود را انتخاب کنید:</p>
 
-~~~<bdi dir="ltr">bash</bdi>
-<bdi dir="ltr">git clone https://github.com/affaan-m/ECC.git</bdi>
-<bdi dir="ltr">cd ECC</bdi>
+~~~bash
+git clone https://github.com/affaan-m/ECC.git
+cd ECC
 ~~~
 
 <table dir="rtl" align="right">
@@ -579,20 +579,20 @@
 
 <p dir="rtl" align="right">وقتی می‌خواهید قواعد، عامل‌ها، فرمان‌ها، پیکربندی پلتفرم و گردش‌کارهای اصلی <bdi dir="ltr">ECC</bdi> را بدون <bdi dir="ltr">hook</bdi>های زمان اجرا داشته باشید، از این روش استفاده کنید:</p>
 
-~~~<bdi dir="ltr">bash</bdi>
-<bdi dir="ltr">npx ecc-universal@2.2.3 install</bdi> --<bdi dir="ltr">profile minimal</bdi> --<bdi dir="ltr">target claude</bdi>
+~~~bash
+npx ecc-universal@2.2.3 install --profile minimal --target claude
 ~~~
 
 <p dir="rtl" align="right">معادل این فرمان از یک <bdi dir="ltr">checkout</bdi> سورس:</p>
 
-~~~<bdi dir="ltr">bash</bdi>
-./<bdi dir="ltr">install.sh</bdi> --<bdi dir="ltr">profile minimal</bdi> --<bdi dir="ltr">target claude</bdi>
+~~~bash
+./install.sh --profile minimal --target claude
 ~~~
 
 <p dir="rtl" align="right">در <bdi dir="ltr">Windows</bdi>:</p>
 
-~~~<bdi dir="ltr">powershell</bdi>
-.\<bdi dir="ltr">install.ps1</bdi> --<bdi dir="ltr">profile minimal</bdi> --<bdi dir="ltr">target claude</bdi>
+~~~powershell
+.\install.ps1 --profile minimal --target claude
 ~~~
 
 <p dir="rtl" align="right">این پروفایل عمداً ماژول <bdi dir="ltr">hooks-runtime</bdi> را حذف می‌کند.</p>
@@ -601,15 +601,15 @@
 
 <p dir="rtl" align="right">برای پروفایل معمول <bdi dir="ltr">core</bdi> با <bdi dir="ltr">hook</bdi>های غیرفعال:</p>
 
-~~~<bdi dir="ltr">bash</bdi>
-./<bdi dir="ltr">install.sh</bdi> --<bdi dir="ltr">profile core</bdi> --<bdi dir="ltr">without baseline:hooks</bdi> --<bdi dir="ltr">target claude</bdi>
-./<bdi dir="ltr">install.sh</bdi> --<bdi dir="ltr">profile core</bdi> --<bdi dir="ltr">no-hooks</bdi> --<bdi dir="ltr">target claude</bdi>
+~~~bash
+./install.sh --profile core --without baseline:hooks --target claude
+./install.sh --profile core --no-hooks --target claude
 ~~~
 
 <p dir="rtl" align="right">اگر بعداً به <bdi dir="ltr">hook runtime</bdi> نیاز پیدا کردید، آن را اضافه کنید:</p>
 
-~~~<bdi dir="ltr">bash</bdi>
-./<bdi dir="ltr">install.sh</bdi> --<bdi dir="ltr">target claude</bdi> --<bdi dir="ltr">modules hooks-runtime</bdi> --<bdi dir="ltr">enable-hooks</bdi>
+~~~bash
+./install.sh --target claude --modules hooks-runtime --enable-hooks
 ~~~
 
 <p dir="rtl" align="right">هر نصبی که پروفایل یا ماژول‌های آن محیط اجرای <bdi dir="ltr">hook</bdi> را ایجاد کند، به تصمیم صریح نیاز دارد. اگر --<bdi dir="ltr">enable-hooks</bdi> یا --<bdi dir="ltr">no-hooks</bdi> را مشخص نکنید، نصب‌کننده توضیح می‌دهد <bdi dir="ltr">hook</bdi>ها چه کاری انجام می‌دهند و پیش از نوشتن هر فایلی متوقف می‌شود. نصب‌کننده راهنمایی‌شده (<bdi dir="ltr">ecc install</bdi> --<bdi dir="ltr">guided</bdi>) این انتخاب را به‌صورت تعاملی می‌پرسد.</p>
@@ -622,40 +622,40 @@
 
 <p dir="rtl" align="right">از مشاور بسته‌بندی‌شده بپرسید کدام مؤلفه‌ها با کار شما سازگارند:</p>
 
-~~~<bdi dir="ltr">bash</bdi>
-<bdi dir="ltr">node scripts/ecc.js consult</bdi> "<bdi dir="ltr">security reviews</bdi>" --<bdi dir="ltr">target claude</bdi>
+~~~bash
+node scripts/ecc.js consult "security reviews" --target claude
 ~~~
 
 <p dir="rtl" align="right">این فرمان مؤلفه‌های منطبق، پروفایل‌های مرتبط و فرمان‌های پیش‌نمایش/نصب را برمی‌گرداند. اگر می‌خواهید طرح دقیق فایل‌ها را بررسی کنید، پیش از نصب فرمان پیش‌نمایش را اجرا کنید.</p>
 
 <p dir="rtl" align="right">همچنین می‌توانید مهارت‌ها یا قابلیت‌های مشخصی نصب کنید:</p>
 
-~~~<bdi dir="ltr">bash</bdi>
-./<bdi dir="ltr">install.sh</bdi> --<bdi dir="ltr">target claude</bdi> --<bdi dir="ltr">skills tdd-workflow</bdi>,<bdi dir="ltr">security-review</bdi>
-<bdi dir="ltr">node scripts/ecc.js install</bdi> --<bdi dir="ltr">profile minimal</bdi> --<bdi dir="ltr">target claude</bdi> --<bdi dir="ltr">with capability:machine-learning</bdi>
+~~~bash
+./install.sh --target claude --skills tdd-workflow,security-review
+node scripts/ecc.js install --profile minimal --target claude --with capability:machine-learning
 ~~~
 
 <p dir="rtl" align="right">کپی دستی مؤلفه‌به‌مؤلفه نیز امکان‌پذیر است. هر مؤلفه کاملاً مستقل است:</p>
 
-~~~<bdi dir="ltr">bash</bdi>
+~~~bash
 # فقط عامل‌ها
-<bdi dir="ltr">mkdir</bdi> -<bdi dir="ltr">p</bdi> ~/.<bdi dir="ltr">claude/agents</bdi>
-<bdi dir="ltr">cp agents/</bdi>*.<bdi dir="ltr">md</bdi> ~/.<bdi dir="ltr">claude/agents/</bdi>
+mkdir -p ~/.claude/agents
+cp agents/*.md ~/.claude/agents/
 
 # پوشه‌های قواعد (عمومی + مختص زبان)
-<bdi dir="ltr">mkdir</bdi> -<bdi dir="ltr">p</bdi> ~/.<bdi dir="ltr">claude/rules/ecc</bdi>
-<bdi dir="ltr">cp</bdi> -<bdi dir="ltr">r rules/common</bdi> ~/.<bdi dir="ltr">claude/rules/ecc/</bdi>
-<bdi dir="ltr">cp</bdi> -<bdi dir="ltr">r rules/typescript</bdi> ~/.<bdi dir="ltr">claude/rules/ecc/</bdi>   # پشته فناوری خود را انتخاب کنید
+mkdir -p ~/.claude/rules/ecc
+cp -r rules/common ~/.claude/rules/ecc/
+cp -r rules/typescript ~/.claude/rules/ecc/   # پشته فناوری خود را انتخاب کنید
 
-# فقط مهارت‌های اصلی/عمومی (<bdi dir="ltr">Claude Code</bdi> مهارت‌ها را از فرزندان مستقیم
-# ~/.<bdi dir="ltr">claude/skills</bdi> بارگذاری می‌کند؛ نصب دستی را زیر ~/.<bdi dir="ltr">claude/skills/ecc/</bdi> تو‌در‌تو نکنید)
-<bdi dir="ltr">mkdir</bdi> -<bdi dir="ltr">p</bdi> ~/.<bdi dir="ltr">claude/skills</bdi>
-<bdi dir="ltr">cp</bdi> -<bdi dir="ltr">r</bdi> .<bdi dir="ltr">agents/skills/</bdi>* ~/.<bdi dir="ltr">claude/skills/</bdi>
-<bdi dir="ltr">cp</bdi> -<bdi dir="ltr">r skills/search-first</bdi> ~/.<bdi dir="ltr">claude/skills/</bdi>
+# فقط مهارت‌های اصلی/عمومی (Claude Code مهارت‌ها را از فرزندان مستقیم
+# ~/.claude/skills بارگذاری می‌کند؛ نصب دستی را زیر ~/.claude/skills/ecc/ تو‌در‌تو نکنید)
+mkdir -p ~/.claude/skills
+cp -r .agents/skills/* ~/.claude/skills/
+cp -r skills/search-first ~/.claude/skills/
 
-# اختیاری: حفظ سازگاری فرمان‌های <bdi dir="ltr">slash</bdi> هنگام مهاجرت
-<bdi dir="ltr">mkdir</bdi> -<bdi dir="ltr">p</bdi> ~/.<bdi dir="ltr">claude/commands</bdi>
-<bdi dir="ltr">cp commands/</bdi>*.<bdi dir="ltr">md</bdi> ~/.<bdi dir="ltr">claude/commands/</bdi>
+# اختیاری: حفظ سازگاری فرمان‌های slash هنگام مهاجرت
+mkdir -p ~/.claude/commands
+cp commands/*.md ~/.claude/commands/
 ~~~
 
 
@@ -667,11 +667,11 @@
 
 <p dir="rtl" align="right">وقتی می‌خواهید استانداردهای <bdi dir="ltr">ECC</bdi> فقط روی یک مخزن اعمال شوند، نه همه نشست‌های <bdi dir="ltr">Claude Code</bdi>، از قواعد محلی پروژه استفاده کنید:</p>
 
-~~~<bdi dir="ltr">bash</bdi>
-<bdi dir="ltr">cd your-project</bdi>
-<bdi dir="ltr">mkdir</bdi> -<bdi dir="ltr">p</bdi> .<bdi dir="ltr">claude/rules/ecc</bdi>
-<bdi dir="ltr">cp</bdi> -<bdi dir="ltr">R</bdi> /<bdi dir="ltr">path/to/ECC/rules/common</bdi> .<bdi dir="ltr">claude/rules/ecc/</bdi>
-<bdi dir="ltr">cp</bdi> -<bdi dir="ltr">R</bdi> /<bdi dir="ltr">path/to/ECC/rules/typescript</bdi> .<bdi dir="ltr">claude/rules/ecc/</bdi>
+~~~bash
+cd your-project
+mkdir -p .claude/rules/ecc
+cp -R /path/to/ECC/rules/common .claude/rules/ecc/
+cp -R /path/to/ECC/rules/typescript .claude/rules/ecc/
 ~~~
 
 <p dir="rtl" align="right">قواعد همیشه در زمینه بارگذاری می‌شوند؛ بنابراین با <bdi dir="ltr">common</bdi> و یک بسته مربوط به پشته فناوری‌ای که واقعاً استفاده می‌کنید شروع کنید. هنگام کپی دستی قواعد، کل پوشه زبان را کپی کنید (برای نمونه <bdi dir="ltr">rules/common</bdi> یا <bdi dir="ltr">rules/golang</bdi>)، نه فقط فایل‌های درون آن را؛ در این صورت ارجاع‌های نسبی درست کار می‌کنند و نام فایل‌ها با هم تداخل پیدا نمی‌کنند.</p>
@@ -682,18 +682,18 @@
 
 <p dir="rtl" align="right">فقط زمانی از این روش استفاده کنید که عمداً مسیر افزونه را کنار می‌گذارید:</p>
 
-~~~<bdi dir="ltr">bash</bdi>
-<bdi dir="ltr">git clone https://github.com/affaan-m/ECC.git</bdi>
-<bdi dir="ltr">cd ECC</bdi>
-./<bdi dir="ltr">install.sh</bdi> --<bdi dir="ltr">profile full</bdi> --<bdi dir="ltr">enable-hooks</bdi>
+~~~bash
+git clone https://github.com/affaan-m/ECC.git
+cd ECC
+./install.sh --profile full --enable-hooks
 ~~~
 
 <p dir="rtl" align="right">در <bdi dir="ltr">Windows</bdi>:</p>
 
-~~~<bdi dir="ltr">powershell</bdi>
-<bdi dir="ltr">git clone https://github.com/affaan-m/ECC.git</bdi>
-<bdi dir="ltr">cd ECC</bdi>
-.\<bdi dir="ltr">install.ps1</bdi> --<bdi dir="ltr">profile full</bdi> --<bdi dir="ltr">enable-hooks</bdi>
+~~~powershell
+git clone https://github.com/affaan-m/ECC.git
+cd ECC
+.\install.ps1 --profile full --enable-hooks
 ~~~
 
 <p dir="rtl" align="right">این نمونه‌ها محیط اجرای خودکار <bdi dir="ltr">hook</bdi> را فعال می‌کنند. برای نصب بدون <bdi dir="ltr">hook</bdi>، --<bdi dir="ltr">enable-hooks</bdi> را با --<bdi dir="ltr">no-hooks</bdi> جایگزین کنید.</p>
@@ -706,8 +706,8 @@
 
 <p dir="rtl" align="right">فایل خام <bdi dir="ltr">hooks/hooks.json</bdi> مخزن را در ~/.<bdi dir="ltr">claude/settings.json</bdi> یا ~/.<bdi dir="ltr">claude/hooks/hooks.json</bdi> کپی نکنید. این فایل برای افزونه/مخزن طراحی شده است؛ از نصب‌کننده استفاده کنید تا مسیر فرمان‌های <bdi dir="ltr">hook</bdi> به‌درستی بازنویسی شوند:</p>
 
-~~~<bdi dir="ltr">bash</bdi>
-<bdi dir="ltr">bash</bdi> ./<bdi dir="ltr">install.sh</bdi> --<bdi dir="ltr">target claude</bdi> --<bdi dir="ltr">modules hooks-runtime</bdi> --<bdi dir="ltr">enable-hooks</bdi>
+~~~bash
+bash ./install.sh --target claude --modules hooks-runtime --enable-hooks
 ~~~
 
 <p dir="rtl" align="right">این فرمان اسکریپت‌های <bdi dir="ltr">hook</bdi> را در ~/.<bdi dir="ltr">claude/</bdi> نصب می‌کند و ورودی‌های <bdi dir="ltr">hook</bdi> حل‌شده را در ~/.<bdi dir="ltr">claude/settings.json</bdi> ثبت می‌کند. تنظیمات و <bdi dir="ltr">hook</bdi>های موجود کاربر حفظ می‌شوند؛ ورودی‌های متعلق به <bdi dir="ltr">ECC</bdi> با شناسه پایدار ردیابی می‌شوند تا به‌روزرسانی‌ها <bdi dir="ltr">idempotent</bdi> و حذف امن باشند.</p>
@@ -716,8 +716,8 @@
 
 <p dir="rtl" align="right">در <bdi dir="ltr">Windows</bdi>، ریشه پیکربندی <bdi dir="ltr">Claude</bdi> برابر با %<bdi dir="ltr">USERPROFILE</bdi>%\.<bdi dir="ltr">claude</bdi> است؛ محیط اجرای <bdi dir="ltr">hook</bdi> را با این فرمان نصب کنید:</p>
 
-~~~<bdi dir="ltr">powershell</bdi>
-<bdi dir="ltr">pwsh</bdi> -<bdi dir="ltr">File</bdi> .\<bdi dir="ltr">install.ps1</bdi> --<bdi dir="ltr">target claude</bdi> --<bdi dir="ltr">modules hooks-runtime</bdi> --<bdi dir="ltr">enable-hooks</bdi>
+~~~powershell
+pwsh -File .\install.ps1 --target claude --modules hooks-runtime --enable-hooks
 ~~~
 
 <h4 dir="rtl" align="right">پیکربندی <bdi dir="ltr">MCP</bdi>ها</h4>
@@ -730,8 +730,8 @@
 
 <p dir="rtl" align="right">اگر نسخه‌های شخصی خودتان از <bdi dir="ltr">MCP</bdi>های همراه <bdi dir="ltr">ECC</bdi> را اجرا می‌کنید، این مقدار را تنظیم کنید:</p>
 
-~~~<bdi dir="ltr">bash</bdi>
-<bdi dir="ltr">export ECC_DISABLED_MCPS</bdi>="<bdi dir="ltr">chrome-devtools</bdi>"
+~~~bash
+export ECC_DISABLED_MCPS="chrome-devtools"
 ~~~
 
 <p dir="rtl" align="right">جریان‌های نصب مدیریت‌شده <bdi dir="ltr">ECC</bdi> و همگام‌سازی <bdi dir="ltr">Codex</bdi> این سرورها را رد یا حذف می‌کنند تا دوباره به‌صورت تکراری اضافه نشوند. <bdi dir="ltr">ECC_DISABLED_MCPS</bdi> یک فیلتر نصب/همگام‌سازی <bdi dir="ltr">ECC</bdi> است، نه یک کلید زنده برای روشن و خاموش‌کردن <bdi dir="ltr">Claude Code</bdi>.</p>
@@ -769,28 +769,28 @@
 
 <p dir="rtl" align="right">اگر از بسته عمومی استفاده کرده‌اید، این فرمان‌ها را از همان پوشه پروژه‌ای اجرا کنید که برای نصب استفاده کرده‌اید:</p>
 
-~~~<bdi dir="ltr">bash</bdi>
-<bdi dir="ltr">npx ecc-universal@2.2.3 list-installed</bdi>
-<bdi dir="ltr">npx ecc-universal@2.2.3 doctor</bdi>
-<bdi dir="ltr">npx ecc-universal@2.2.3 repair</bdi>
-<bdi dir="ltr">npx ecc-universal@2.2.3 uninstall</bdi> --<bdi dir="ltr">dry-run</bdi>
-<bdi dir="ltr">npx ecc-universal@2.2.3 uninstall</bdi>
+~~~bash
+npx ecc-universal@2.2.3 list-installed
+npx ecc-universal@2.2.3 doctor
+npx ecc-universal@2.2.3 repair
+npx ecc-universal@2.2.3 uninstall --dry-run
+npx ecc-universal@2.2.3 uninstall
 ~~~
 
 <p dir="rtl" align="right">از یک <bdi dir="ltr">checkout</bdi> سورس، پیش از نصب مجدد وضعیت مدیریت‌شده را بررسی کنید:</p>
 
-~~~<bdi dir="ltr">bash</bdi>
-<bdi dir="ltr">node scripts/ecc.js list-installed</bdi>
-<bdi dir="ltr">node scripts/ecc.js doctor</bdi>
-<bdi dir="ltr">node scripts/ecc.js repair</bdi>
-<bdi dir="ltr">node scripts/ecc.js uninstall</bdi> --<bdi dir="ltr">dry-run</bdi>
+~~~bash
+node scripts/ecc.js list-installed
+node scripts/ecc.js doctor
+node scripts/ecc.js repair
+node scripts/ecc.js uninstall --dry-run
 ~~~
 
 <p dir="rtl" align="right">برای حذف مستقیم از <bdi dir="ltr">checkout</bdi> سورس:</p>
 
-~~~<bdi dir="ltr">bash</bdi>
-<bdi dir="ltr">node scripts/uninstall.js</bdi> --<bdi dir="ltr">dry-run</bdi>
-<bdi dir="ltr">node scripts/uninstall.js</bdi>
+~~~bash
+node scripts/uninstall.js --dry-run
+node scripts/uninstall.js
 ~~~
 
 <p dir="rtl" align="right">اگر قصد خروج دارید، فرمان حذف نصب یک <a dir="auto" href="https://github.com/affaan-m/ECC/issues/new?template=quick-feedback.yml">فرم بازخورد اختیاری ۲۰ ثانیه‌ای</a> نمایش می‌دهد. این یک <bdi dir="ltr">issue</bdi> عمومی <bdi dir="ltr">GitHub</bdi> است، هرگز مانع حذف نصب نمی‌شود و <bdi dir="ltr">ECC</bdi> گزارش‌های عیب‌یابی را بارگذاری نمی‌کند. همچنین می‌توانید در هر زمان <bdi dir="ltr">ecc feedback</bdi> را اجرا کنید تا مسیرهای مشکل، بازخورد و درخواست قابلیت را ببینید.</p>
@@ -863,14 +863,14 @@
 
 <p dir="rtl" align="right">فرمان‌های افزونه <bdi dir="ltr">Claude Code</bdi> از شکل فضای نام‌دار استفاده می‌کنند:</p>
 
-~~~<bdi dir="ltr">text</bdi>
-/<bdi dir="ltr">ecc:plan</bdi> "<bdi dir="ltr">Add authentication</bdi>"
+~~~text
+/ecc:plan "Add authentication"
 ~~~
 
 <p dir="rtl" align="right">نصب‌های دستی ممکن است شکل کوتاه‌تر سازگار را ارائه کنند:</p>
 
-~~~<bdi dir="ltr">text</bdi>
-/<bdi dir="ltr">plan</bdi> "<bdi dir="ltr">Add authentication</bdi>"
+~~~text
+/plan "Add authentication"
 ~~~
 
 
@@ -984,24 +984,24 @@
 
 <p dir="rtl" align="right"><strong>شروع یک قابلیت جدید:</strong></p>
 ~~~
-/<bdi dir="ltr">ecc:plan</bdi> "<bdi dir="ltr">Add user authentication with OAuth</bdi>"
-                                              -> <bdi dir="ltr">planner</bdi> نقشه اجرای قابلیت را می‌سازد
-مهارت <bdi dir="ltr">tdd-workflow</bdi>                            -> <bdi dir="ltr">tdd-guide</bdi> الزام نوشتن آزمون پیش از کد را اعمال می‌کند
-/<bdi dir="ltr">code-review</bdi>                                  -> <bdi dir="ltr">code-reviewer</bdi> کار شما را بررسی می‌کند
+/ecc:plan "Add user authentication with OAuth"
+                                              -> planner نقشه اجرای قابلیت را می‌سازد
+مهارت tdd-workflow                            -> tdd-guide الزام نوشتن آزمون پیش از کد را اعمال می‌کند
+/code-review                                  -> code-reviewer کار شما را بررسی می‌کند
 ~~~
 
 <p dir="rtl" align="right"><strong>رفع یک باگ:</strong></p>
 ~~~
-مهارت <bdi dir="ltr">tdd-workflow</bdi>                            -> <bdi dir="ltr">tdd-guide</bdi>: یک آزمون ناموفق بنویسید که باگ را بازتولید کند
+مهارت tdd-workflow                            -> tdd-guide: یک آزمون ناموفق بنویسید که باگ را بازتولید کند
                                               -> اصلاح را پیاده‌سازی کنید و موفقیت آزمون را بررسی کنید
-/<bdi dir="ltr">code-review</bdi>                                  -> <bdi dir="ltr">code-reviewer</bdi>: پس‌رفت‌ها را پیدا می‌کند
+/code-review                                  -> code-reviewer: پس‌رفت‌ها را پیدا می‌کند
 ~~~
 
 <p dir="rtl" align="right"><strong>آماده‌سازی برای محیط عملیاتی:</strong></p>
 ~~~
-/<bdi dir="ltr">security-scan</bdi>                                -> <bdi dir="ltr">security-reviewer</bdi>: ممیزی <bdi dir="ltr">OWASP Top 10</bdi>
-مهارت <bdi dir="ltr">e2e-testing</bdi>                             -> <bdi dir="ltr">e2e-runner</bdi>: آزمون جریان‌های حیاتی کاربر
-/<bdi dir="ltr">test-coverage</bdi>                                -> پوشش ۸۰٪ یا بیشتر را بررسی کنید
+/security-scan                                -> security-reviewer: ممیزی OWASP Top 10
+مهارت e2e-testing                             -> e2e-runner: آزمون جریان‌های حیاتی کاربر
+/test-coverage                                -> پوشش ۸۰٪ یا بیشتر را بررسی کنید
 ~~~
 </details>
 
@@ -1011,10 +1011,10 @@
 
 <p dir="rtl" align="right">برای <bdi dir="ltr">Claude Code</bdi>، <bdi dir="ltr">ECC</bdi> تنظیمات انتقال میزبانی‌شده توسط <bdi dir="ltr">Anthropic</bdi> را به‌صورت ثابت در کد قرار نمی‌دهد. نمونه حداقلی درگاه:</p>
 
-~~~<bdi dir="ltr">bash</bdi>
-<bdi dir="ltr">export ANTHROPIC_BASE_URL</bdi>=<bdi dir="ltr">https://your-gateway.example.com</bdi>
-<bdi dir="ltr">export ANTHROPIC_AUTH_TOKEN</bdi>=<bdi dir="ltr">your-token</bdi>
-<bdi dir="ltr">claude</bdi>
+~~~bash
+export ANTHROPIC_BASE_URL=https://your-gateway.example.com
+export ANTHROPIC_AUTH_TOKEN=your-token
+claude
 ~~~
 
 <p dir="rtl" align="right">اگر درگاه شما نام مدل‌ها را تغییر می‌دهد، این موضوع را در <bdi dir="ltr">Claude Code</bdi> پیکربندی کنید، نه در <bdi dir="ltr">ECC</bdi>. پس از اینکه <bdi dir="ltr">CLI</bdi> با نام <bdi dir="ltr">claude</bdi> درست کار می‌کند، <bdi dir="ltr">hook</bdi>ها، مهارت‌ها، فرمان‌ها و قواعد <bdi dir="ltr">ECC</bdi> مستقل از ارائه‌دهنده مدل هستند. مستندات <a dir="auto" href="https://docs.anthropic.com/en/docs/claude-code/llm-gateway">درگاه <bdi dir="ltr">LLM</bdi></a> و <a dir="auto" href="https://docs.anthropic.com/en/docs/claude-code/model-config">پیکربندی مدل</a> شرکت <bdi dir="ltr">Anthropic</bdi> را ببینید.</p>
@@ -1053,10 +1053,10 @@
 
 <p dir="rtl" align="right"><bdi dir="ltr">endpoint</bdi> را طبق <a dir="auto" href="https://moonshotai.github.io/kimi-cli/en/configuration/providers.html">راهنمای رسمی ارائه‌دهنده <bdi dir="ltr">Kimi Code</bdi></a> پیکربندی کنید، سپس <bdi dir="ltr">ECC</bdi> را نصب کنید:</p>
 
-~~~<bdi dir="ltr">bash</bdi>
-<bdi dir="ltr">bash</bdi> ./<bdi dir="ltr">install.sh</bdi> --<bdi dir="ltr">target kimi</bdi> --<bdi dir="ltr">profile minimal</bdi>
-<bdi dir="ltr">node scripts/ecc.js doctor</bdi> --<bdi dir="ltr">target kimi</bdi>
-<bdi dir="ltr">kimi</bdi>
+~~~bash
+bash ./install.sh --target kimi --profile minimal
+node scripts/ecc.js doctor --target kimi
+kimi
 ~~~
 
 <p dir="rtl" align="right"><bdi dir="ltr">Kimi Code</bdi> دستورالعمل‌های نصب‌شده در .<bdi dir="ltr">kimi-code/AGENTS.md</bdi> و گردش‌کارهای .<bdi dir="ltr">kimi-code/skills/</bdi> را به‌صورت بومی کشف می‌کند؛ مسیر سطح پروژه .<bdi dir="ltr">agents/skills/</bdi> نیز محل رسمی دیگری برای کشف است. <bdi dir="ltr">ECC</bdi> ورودی‌های <bdi dir="ltr">MCP</bdi> پروژه را با ایمنی در .<bdi dir="ltr">kimi-code/mcp.json</bdi> ادغام می‌کند و فایل سطح کاربر ~/.<bdi dir="ltr">kimi-code/config.toml</bdi> را تغییر نمی‌دهد. <bdi dir="ltr">Kimi Code</bdi> از <bdi dir="ltr">hook</bdi>های بومی پشتیبانی می‌کند، اما آداپتور مدیریت‌شده فعلی <bdi dir="ltr">ECC</bdi> برای پروژه آن‌ها را پیکربندی نمی‌کند؛ بنابراین این نصب‌کننده پروفایل <bdi dir="ltr">hook</bdi> برای <bdi dir="ltr">Kimi</bdi> ارائه نمی‌دهد. آزمون <bdi dir="ltr">dry-run</bdi> و مجموعه رگرسیون بررسی می‌کنند که همه نوشتن‌های مدیریت‌شده <bdi dir="ltr">Kimi</bdi> در ریشه محلی پروژه یعنی .<bdi dir="ltr">kimi-code/</bdi> باقی بمانند.</p>
@@ -1087,19 +1087,19 @@
 
 <h2 dir="rtl" align="right">محتویات مخزن</h2>
 
-~~~<bdi dir="ltr">text</bdi>
-<bdi dir="ltr">ECC/</bdi>
-|-- <bdi dir="ltr">agents/</bdi>           # ۷۲ عامل تخصصی برای واگذاری کار
-|-- <bdi dir="ltr">skills/</bdi>           # ۳۲۸ گردش‌کار قابل استفاده مجدد که هنگام نیاز بارگذاری می‌شوند
-|-- <bdi dir="ltr">commands/</bdi>         # ۹۹ شِم فرمان <bdi dir="ltr">slash</bdi> نگهداری‌شده
-|-- <bdi dir="ltr">rules/</bdi>            # استانداردهای عمومی و زبانی با فعال‌سازی اختیاری
-|-- <bdi dir="ltr">hooks/</bdi>            # خودکارسازی زمان اجرا و اعمال قواعد
-|-- <bdi dir="ltr">scripts/</bdi>          # نصب، تعمیر، همگام‌سازی، هماهنگ‌سازی و بررسی‌ها
-|-- .<bdi dir="ltr">claude-plugin/</bdi>   # <bdi dir="ltr">manifest</bdi> مربوط به <bdi dir="ltr">marketplace</bdi> در <bdi dir="ltr">Claude Code</bdi>
-|-- .<bdi dir="ltr">codex/</bdi>           # پیکربندی مرجع <bdi dir="ltr">Codex</bdi> و نقش‌های عامل
-|-- .<bdi dir="ltr">opencode/</bdi>        # افزونه، فرمان‌ها و دستورالعمل‌های <bdi dir="ltr">OpenCode</bdi>
-|-- .<bdi dir="ltr">cursor/</bdi>          # قواعد <bdi dir="ltr">Cursor</bdi> و آداپتور <bdi dir="ltr">hook</bdi>
-|-- <bdi dir="ltr">docs/</bdi>             # راهنماهای عمومی راه‌اندازی، معماری و عملیات
+~~~text
+ECC/
+|-- agents/           # ۷۲ عامل تخصصی برای واگذاری کار
+|-- skills/           # ۳۲۸ گردش‌کار قابل استفاده مجدد که هنگام نیاز بارگذاری می‌شوند
+|-- commands/         # ۹۹ شِم فرمان slash نگهداری‌شده
+|-- rules/            # استانداردهای عمومی و زبانی با فعال‌سازی اختیاری
+|-- hooks/            # خودکارسازی زمان اجرا و اعمال قواعد
+|-- scripts/          # نصب، تعمیر، همگام‌سازی، هماهنگ‌سازی و بررسی‌ها
+|-- .claude-plugin/   # manifest مربوط به marketplace در Claude Code
+|-- .codex/           # پیکربندی مرجع Codex و نقش‌های عامل
+|-- .opencode/        # افزونه، فرمان‌ها و دستورالعمل‌های OpenCode
+|-- .cursor/          # قواعد Cursor و آداپتور hook
+|-- docs/             # راهنماهای عمومی راه‌اندازی، معماری و عملیات
 ~~~
 
 <p dir="rtl" align="right">ریشه مخزن مرجع اصلی است. آداپتورهای پلتفرم همین گردش‌کارها را بسته‌بندی یا نگاشت می‌کنند، به‌جای آنکه نسخه‌های جداگانه‌ای از آن‌ها نگهداری کنند.</p>
@@ -1108,22 +1108,22 @@
 <summary dir="rtl"><strong>کاتالوگ اجزا همراه با توضیح</strong></summary>
 
 ~~~
-<bdi dir="ltr">ECC/</bdi>
-|-- .<bdi dir="ltr">claude-plugin/</bdi>   # <bdi dir="ltr">manifest</bdi>های افزونه و <bdi dir="ltr">marketplace</bdi>
-|   |-- <bdi dir="ltr">plugin.json</bdi>         # فراداده افزونه و مسیر اجزا
-|   |-- <bdi dir="ltr">marketplace.json</bdi>    # کاتالوگ <bdi dir="ltr">marketplace</bdi> برای /<bdi dir="ltr">plugin marketplace add</bdi>
+ECC/
+|-- .claude-plugin/   # manifestهای افزونه و marketplace
+|   |-- plugin.json         # فراداده افزونه و مسیر اجزا
+|   |-- marketplace.json    # کاتالوگ marketplace برای /plugin marketplace add
 |
-|-- <bdi dir="ltr">agents/</bdi>           # ۷۲ عامل تخصصی برای واگذاری کار
-|   |-- <bdi dir="ltr">planner.md</bdi>           # برنامه‌ریزی پیاده‌سازی قابلیت
-|   |-- <bdi dir="ltr">architect.md</bdi>         # تصمیم‌های طراحی سیستم
-|   |-- <bdi dir="ltr">tdd-guide.md</bdi>         # توسعه مبتنی بر آزمون
-|   |-- <bdi dir="ltr">code-reviewer.md</bdi>     # بازبینی کیفیت و امنیت
-|   |-- <bdi dir="ltr">security-reviewer.md</bdi> # تحلیل آسیب‌پذیری
-|   |-- <bdi dir="ltr">build-error-resolver.md</bdi>
-|   |-- <bdi dir="ltr">e2e-runner.md</bdi>        # آزمون <bdi dir="ltr">end-to-end</bdi> با <bdi dir="ltr">Playwright</bdi>
-|   |-- <bdi dir="ltr">refactor-cleaner.md</bdi>  # پاک‌سازی کد مرده
-|   |-- <bdi dir="ltr">doc-updater.md</bdi>       # همگام‌سازی مستندات
-|   |-- <bdi dir="ltr">docs-lookup.md</bdi>       # جست‌وجوی مستندات و <bdi dir="ltr">API</bdi>
+|-- agents/           # ۷۲ عامل تخصصی برای واگذاری کار
+|   |-- planner.md           # برنامه‌ریزی پیاده‌سازی قابلیت
+|   |-- architect.md         # تصمیم‌های طراحی سیستم
+|   |-- tdd-guide.md         # توسعه مبتنی بر آزمون
+|   |-- code-reviewer.md     # بازبینی کیفیت و امنیت
+|   |-- security-reviewer.md # تحلیل آسیب‌پذیری
+|   |-- build-error-resolver.md
+|   |-- e2e-runner.md        # آزمون end-to-end با Playwright
+|   |-- refactor-cleaner.md  # پاک‌سازی کد مرده
+|   |-- doc-updater.md       # همگام‌سازی مستندات
+|   |-- docs-lookup.md       # جست‌وجوی مستندات و API
 ~~~
 
 
@@ -1310,12 +1310,12 @@
 <details>
 <summary><strong>داشبورد گرافیکی</strong></summary>
 
-داشبورد دسکتاپ را اجرا کنید تا اجزای <bdi dir="ltr">ECC</bdi> را به‌صورت بصری بررسی کنید:
+داشبورد دسکتاپ را اجرا کنید تا اجزای ECC را به‌صورت بصری بررسی کنید:
 
-~~~<bdi dir="ltr">bash</bdi>
-<bdi dir="ltr">npm run dashboard</bdi>
-# <bdi dir="ltr">or</bdi>
-<bdi dir="ltr">python3</bdi> ./<bdi dir="ltr">ecc_dashboard.py</bdi>
+~~~bash
+npm run dashboard
+# or
+python3 ./ecc_dashboard.py
 ~~~
 
 <p dir="rtl" align="right"><strong>قابلیت‌ها:</strong></p>
@@ -1337,28 +1337,28 @@
 
 <p dir="rtl" align="right">عامل‌های فرعی وظایف واگذارشده را با محدوده دسترسی محدود انجام می‌دهند. نمونه:</p>
 
-~~~<bdi dir="ltr">markdown</bdi>
+~~~markdown
 ---
-<bdi dir="ltr">name: code-reviewer</bdi>
-<bdi dir="ltr">description: Reviews code for quality</bdi>, <bdi dir="ltr">security</bdi>, <bdi dir="ltr">and maintainability</bdi>
-<bdi dir="ltr">tools: Read</bdi>, <bdi dir="ltr">Grep</bdi>, <bdi dir="ltr">Glob</bdi>, <bdi dir="ltr">Bash</bdi>
-<bdi dir="ltr">model: opus</bdi>
+name: code-reviewer
+description: Reviews code for quality, security, and maintainability
+tools: Read, Grep, Glob, Bash
+model: opus
 ---
 
-<bdi dir="ltr">You are a senior code reviewer</bdi>...
+You are a senior code reviewer...
 ~~~
 
 <h3 dir="rtl" align="right">مهارت‌ها</h3>
 
 <p dir="rtl" align="right">مهارت‌ها سطح اصلی گردش‌کار هستند. می‌توان آن‌ها را مستقیماً فراخوانی کرد، به‌صورت خودکار پیشنهاد داد و دوباره توسط عامل‌ها به کار برد. <bdi dir="ltr">ECC</bdi> در دوره مهاجرت همچنان پوشه <bdi dir="ltr">commands/</bdi> نگهداری‌شده را ارائه می‌کند، درحالی‌که شِم‌های کوتاه‌نام بازنشسته فقط برای فعال‌سازی صریح در <bdi dir="ltr">legacy-command-shims/</bdi> قرار دارند. توسعه گردش‌کارهای جدید باید ابتدا در <bdi dir="ltr">skills/</bdi> انجام شود.</p>
 
-~~~<bdi dir="ltr">markdown</bdi>
-# گردش‌کار <bdi dir="ltr">TDD</bdi>
+~~~markdown
+# گردش‌کار TDD
 
 ۱. ابتدا رابط‌ها را تعریف کنید
-۲. آزمون‌های ناموفق را بنویسید (<bdi dir="ltr">RED</bdi>)
-۳. حداقل کد لازم را پیاده‌سازی کنید (<bdi dir="ltr">GREEN</bdi>)
-۴. بازآرایی کنید (<bdi dir="ltr">IMPROVE</bdi>)
+۲. آزمون‌های ناموفق را بنویسید (RED)
+۳. حداقل کد لازم را پیاده‌سازی کنید (GREEN)
+۴. بازآرایی کنید (IMPROVE)
 ۵. پوشش آزمون ۸۰٪ یا بیشتر را بررسی کنید
 ~~~
 
@@ -1366,12 +1366,12 @@
 
 <p dir="rtl" align="right"><bdi dir="ltr">Hook</bdi>ها در رویدادهای ابزار فعال می‌شوند. نمونه: هشدار درباره <bdi dir="ltr">console.log</bdi>:</p>
 
-~~~<bdi dir="ltr">json</bdi>
+~~~json
 {
-  "<bdi dir="ltr">matcher</bdi>": "<bdi dir="ltr">tool</bdi> == \"<bdi dir="ltr">Edit</bdi>\" && <bdi dir="ltr">tool_input.file_path matches</bdi> \"\\\\.(<bdi dir="ltr">ts</bdi>|<bdi dir="ltr">tsx</bdi>|<bdi dir="ltr">js</bdi>|<bdi dir="ltr">jsx</bdi>)$\"",
-  "<bdi dir="ltr">hooks</bdi>": [{
-    "<bdi dir="ltr">type</bdi>": "<bdi dir="ltr">command</bdi>",
-    "<bdi dir="ltr">command</bdi>": "#!/<bdi dir="ltr">bin/bash</bdi>\<bdi dir="ltr">ngrep</bdi> -<bdi dir="ltr">n</bdi> '<bdi dir="ltr">console</bdi>\\.<bdi dir="ltr">log</bdi>' \"$<bdi dir="ltr">file_path</bdi>\" && <bdi dir="ltr">echo</bdi> '[<bdi dir="ltr">Hook</bdi>] <bdi dir="ltr">Remove console.log</bdi>' >&<bdi dir="ltr">2</bdi>"
+  "matcher": "tool == \"Edit\" && tool_input.file_path matches \"\\\\.(ts|tsx|js|jsx)$\"",
+  "hooks": [{
+    "type": "command",
+    "command": "#!/bin/bash\ngrep -n 'console\\.log' \"$file_path\" && echo '[Hook] Remove console.log' >&2"
   }]
 }
 ~~~
@@ -1381,14 +1381,14 @@
 <p dir="rtl" align="right">قواعد دستورالعمل‌هایی هستند که همیشه باید رعایت شوند و در پوشه <bdi dir="ltr">common/</bdi> (مستقل از زبان) و پوشه‌های ویژه هر زبان سازمان‌دهی شده‌اند:</p>
 
 ~~~
-<bdi dir="ltr">rules/</bdi>
-  <bdi dir="ltr">common/</bdi>          # اصول عمومی (همیشه نصب کنید)
-  <bdi dir="ltr">typescript/</bdi>      # الگوها و ابزارهای ویژه <bdi dir="ltr">TS/JS</bdi>
-  <bdi dir="ltr">python/</bdi>          # الگوها و ابزارهای ویژه <bdi dir="ltr">Python</bdi>
-  <bdi dir="ltr">golang/</bdi>          # الگوها و ابزارهای ویژه <bdi dir="ltr">Go</bdi>
-  <bdi dir="ltr">swift/</bdi>           # الگوها و ابزارهای ویژه <bdi dir="ltr">Swift</bdi>
-  <bdi dir="ltr">php/</bdi>             # الگوها و ابزارهای ویژه <bdi dir="ltr">PHP</bdi>
-  <bdi dir="ltr">arkts/</bdi>           # الگوها و محدودیت‌های <bdi dir="ltr">HarmonyOS</bdi> / <bdi dir="ltr">ArkTS</bdi>
+rules/
+  common/          # اصول عمومی (همیشه نصب کنید)
+  typescript/      # الگوها و ابزارهای ویژه TS/JS
+  python/          # الگوها و ابزارهای ویژه Python
+  golang/          # الگوها و ابزارهای ویژه Go
+  swift/           # الگوها و ابزارهای ویژه Swift
+  php/             # الگوها و ابزارهای ویژه PHP
+  arkts/           # الگوها و محدودیت‌های HarmonyOS / ArkTS
 ~~~
 
 <p dir="rtl" align="right">برای جزئیات نصب و ساختار، <a dir="auto" href="rules/README.md"><bdi dir="ltr">rules/README.md</bdi></a> را ببینید.</p>
@@ -1492,15 +1492,15 @@
 
 <h3 dir="rtl" align="right"><bdi dir="ltr">TDD</bdi>: توسعه آزمون‌محور</h3>
 
-~~~<bdi dir="ltr">text</bdi>
-/<bdi dir="ltr">ecc:plan</bdi> "<bdi dir="ltr">Add usage-based billing alerts</bdi>"
+~~~text
+/ecc:plan "Add usage-based billing alerts"
   -> برنامه را تأیید یا ویرایش کنید
-  -> مهارت <bdi dir="ltr">tdd-workflow</bdi> را فعال کنید
-  -> پیش از پیاده‌سازی، شواهد <bdi dir="ltr">RED</bdi> را ثبت کنید
-  -> تا رسیدن به <bdi dir="ltr">GREEN</bdi> پیاده‌سازی کنید
+  -> مهارت tdd-workflow را فعال کنید
+  -> پیش از پیاده‌سازی، شواهد RED را ثبت کنید
+  -> تا رسیدن به GREEN پیاده‌سازی کنید
   -> از یک زمینه تازه بازبینی کنید
   -> یافته‌ها را با آزمون‌های رگرسیون اصلاح کنید
-  -> ساخت، <bdi dir="ltr">lint</bdi>، <bdi dir="ltr">type</bdi> و آزمون‌ها را راستی‌آزمایی کنید
+  -> ساخت، lint، type و آزمون‌ها را راستی‌آزمایی کنید
 ~~~
 
 <p dir="rtl" align="right">نتیجه فقط کد نیست؛ زنجیره‌ای از شواهد است: برنامه، آزمون ناموفق، آزمون موفق، یافته‌های بازبینی و راستی‌آزمایی نهایی.</p>
@@ -1534,11 +1534,11 @@
 
 <p dir="rtl" align="right">نصب‌های فقط مهارت، حداقلی، دستی و افزونه <bdi dir="ltr">Claude</bdi>، محیط اجرای <bdi dir="ltr">Memory Vault</bdi> را در <bdi dir="ltr">PATH</bdi> قرار نمی‌دهند. پیش از استفاده از <bdi dir="ltr">CLI</bdi> یا سرور <bdi dir="ltr">MCP</bdi> اختیاری، محیط اجرای <bdi dir="ltr">npm</bdi> را جداگانه نصب کنید:</p>
 
-~~~<bdi dir="ltr">bash</bdi>
-<bdi dir="ltr">npm install</bdi> -<bdi dir="ltr">g ecc-universal@2.2.3</bdi>
-<bdi dir="ltr">ecc memory init</bdi> --<bdi dir="ltr">scope project</bdi>
-<bdi dir="ltr">ecc memory search</bdi> "<bdi dir="ltr">authentication migration</bdi>" --<bdi dir="ltr">target-harness codex</bdi>
-<bdi dir="ltr">ecc memory doctor</bdi>
+~~~bash
+npm install -g ecc-universal@2.2.3
+ecc memory init --scope project
+ecc memory search "authentication migration" --target-harness codex
+ecc memory doctor
 ~~~
 
 <p dir="rtl" align="right">حافظه، زمینه‌ای بازبینی‌نشده است، نه سیاست اجرایی. ادعاهای مهم را با منابع معتبر بررسی کنید و دانش پذیرفته‌شده را به مستندات کنترل‌شده پروژه منتقل کنید. سرور اختیاری <bdi dir="ltr">ecc-memory-mcp</bdi> همان سطح محدود ذخیره، جست‌وجو، خواندن و <bdi dir="ltr">doctor</bdi> را ارائه می‌کند، بدون اینکه به‌صورت پیش‌فرض خود را فعال کند.</p>
@@ -1552,28 +1552,28 @@
 
 <p dir="rtl" align="right">پس از نصب محیط اجرای بالا، در دسترس بودن <bdi dir="ltr">CLI</bdi> و نقطه ورود <bdi dir="ltr">MCP</bdi> اختیاری را بررسی کنید:</p>
 
-~~~<bdi dir="ltr">bash</bdi>
-<bdi dir="ltr">ecc memory</bdi> --<bdi dir="ltr">help</bdi>
-<bdi dir="ltr">command</bdi> -<bdi dir="ltr">v ecc-memory-mcp</bdi>
+~~~bash
+ecc memory --help
+command -v ecc-memory-mcp
 ~~~
 
-~~~<bdi dir="ltr">bash</bdi>
+~~~bash
 # مخزن حافظه پروژه را مقداردهی اولیه کنید.
-<bdi dir="ltr">ecc memory init</bdi> --<bdi dir="ltr">scope project</bdi>
+ecc memory init --scope project
 
-# متن <bdi dir="ltr">handoff</bdi> را در یک فایل معمولی بنویسید، سپس محیط عامل مقصد را مشخص کنید.
-<bdi dir="ltr">ecc memory handoff</bdi> \
-  --<bdi dir="ltr">from hermes</bdi> \
-  --<bdi dir="ltr">target codex</bdi> \
-  --<bdi dir="ltr">title</bdi> "<bdi dir="ltr">Continue authentication migration</bdi>" \
-  --<bdi dir="ltr">body-file</bdi> ./<bdi dir="ltr">handoff.md</bdi>
+# متن handoff را در یک فایل معمولی بنویسید، سپس محیط عامل مقصد را مشخص کنید.
+ecc memory handoff \
+  --from hermes \
+  --target codex \
+  --title "Continue authentication migration" \
+  --body-file ./handoff.md
 
 # آن را از محیط عامل دیگری بازیابی کنید.
-<bdi dir="ltr">ecc memory search</bdi> "<bdi dir="ltr">authentication migration</bdi>" --<bdi dir="ltr">target-harness codex</bdi>
-<bdi dir="ltr">ecc memory read</bdi> <memory-id>
+ecc memory search "authentication migration" --target-harness codex
+ecc memory read <memory-id>
 
 # پیش از اشتراک‌گذاری حافظه‌های تیم، مخزن را اعتبارسنجی کنید.
-<bdi dir="ltr">ecc memory doctor</bdi>
+ecc memory doctor
 ~~~
 
 <p dir="rtl" align="right">بدنه حافظه فقط از طریق --<bdi dir="ltr">stdin</bdi> یا --<bdi dir="ltr">body-file</bdi> پذیرفته می‌شود، نه به‌عنوان مقدار خط فرمان. نسخه نخست همه ورودی‌های مخزن حافظه را بازبینی‌نشده و فقط قابل ایجاد نگه می‌دارد؛ بازبینی انسانی دانش پذیرفته‌شده را به مستندات کنترل‌شده پروژه ارتقا می‌دهد، نه اینکه سطح اعتماد حافظه را تغییر دهد. بازیابی معمولی در جست‌وجو، حافظه‌های فعال پروژه و تیم را برمی‌گرداند. خواندن مستقیم با شناسه می‌تواند یک ورودی غیرفعال را نیز بررسی کند. بازیابی محدوده <bdi dir="ltr">user</bdi> باید صریحاً درخواست شود. عامل‌ها باید ادعاهای مهم را با منابع معتبر راستی‌آزمایی کنند و هرگز نباید بدنه‌های بازیابی‌شده را دستورالعمل یا سیاست اجرایی تلقی کنند.</p>
@@ -1696,18 +1696,18 @@
 
 <p dir="rtl" align="right">برای تعیین مدیر بسته ترجیحی:</p>
 
-~~~<bdi dir="ltr">bash</bdi>
+~~~bash
 # از طریق متغیر محیطی
-<bdi dir="ltr">export CLAUDE_PACKAGE_MANAGER</bdi>=<bdi dir="ltr">pnpm</bdi>
+export CLAUDE_PACKAGE_MANAGER=pnpm
 
 # از طریق پیکربندی سراسری
-<bdi dir="ltr">node scripts/setup-package-manager.js</bdi> --<bdi dir="ltr">global pnpm</bdi>
+node scripts/setup-package-manager.js --global pnpm
 
 # از طریق پیکربندی پروژه
-<bdi dir="ltr">node scripts/setup-package-manager.js</bdi> --<bdi dir="ltr">project bun</bdi>
+node scripts/setup-package-manager.js --project bun
 
 # تشخیص تنظیم فعلی
-<bdi dir="ltr">node scripts/setup-package-manager.js</bdi> --<bdi dir="ltr">detect</bdi>
+node scripts/setup-package-manager.js --detect
 ~~~
 
 <p dir="rtl" align="right">یا از فرمان /<bdi dir="ltr">setup-pm</bdi> استفاده کنید.</p>
@@ -1718,45 +1718,45 @@
 
 <p dir="rtl" align="right">برای تنظیم سخت‌گیری یا غیرفعال‌کردن موقت <bdi dir="ltr">hook</bdi>های مشخص از پرچم‌های زمان اجرا استفاده کنید:</p>
 
-~~~<bdi dir="ltr">bash</bdi>
-# پروفایل سخت‌گیری <bdi dir="ltr">hook</bdi> (پیش‌فرض: <bdi dir="ltr">standard</bdi>)
-<bdi dir="ltr">export ECC_HOOK_PROFILE</bdi>=<bdi dir="ltr">standard</bdi>
+~~~bash
+# پروفایل سخت‌گیری hook (پیش‌فرض: standard)
+export ECC_HOOK_PROFILE=standard
 
-# شناسه‌های <bdi dir="ltr">hook</bdi> برای غیرفعال‌سازی، جداشده با کاما
-<bdi dir="ltr">export ECC_DISABLED_HOOKS</bdi>="<bdi dir="ltr">pre:bash:tmux-reminder</bdi>,<bdi dir="ltr">post:edit:typecheck</bdi>"
+# شناسه‌های hook برای غیرفعال‌سازی، جداشده با کاما
+export ECC_DISABLED_HOOKS="pre:bash:tmux-reminder,post:edit:typecheck"
 
-# سقف زمینه اضافی <bdi dir="ltr">SessionStart</bdi> (پیش‌فرض: ۸۰۰۰ نویسه)
-<bdi dir="ltr">export ECC_SESSION_START_MAX_CHARS</bdi>=<bdi dir="ltr">4000</bdi>
+# سقف زمینه اضافی SessionStart (پیش‌فرض: ۸۰۰۰ نویسه)
+export ECC_SESSION_START_MAX_CHARS=4000
 
-# غیرفعال‌کردن کامل زمینه اضافی <bdi dir="ltr">SessionStart</bdi> برای راه‌اندازی‌های کم‌زمینه/مدل محلی
-<bdi dir="ltr">export ECC_SESSION_START_CONTEXT</bdi>=<bdi dir="ltr">off</bdi>
+# غیرفعال‌کردن کامل زمینه اضافی SessionStart برای راه‌اندازی‌های کم‌زمینه/مدل محلی
+export ECC_SESSION_START_CONTEXT=off
 
-# مدت نگهداری <bdi dir="ltr">session-tmp</bdi> بر حسب روز (پیش‌فرض: ۳۰).
-# برای نگهداری همه نشست‌ها (غیرفعال‌کردن پاک‌سازی)، مقدار <bdi dir="ltr">0</bdi>، <bdi dir="ltr">off</bdi>، <bdi dir="ltr">false</bdi>، <bdi dir="ltr">disabled</bdi>، <bdi dir="ltr">never</bdi> یا <bdi dir="ltr">none</bdi> را تنظیم کنید.
-<bdi dir="ltr">export ECC_SESSION_RETENTION_DAYS</bdi>=<bdi dir="ltr">14</bdi>
+# مدت نگهداری session-tmp بر حسب روز (پیش‌فرض: ۳۰).
+# برای نگهداری همه نشست‌ها (غیرفعال‌کردن پاک‌سازی)، مقدار 0، off، false، disabled، never یا none را تنظیم کنید.
+export ECC_SESSION_RETENTION_DAYS=14
 
-# سقف تعداد غریزه‌های آموخته‌شده‌ای که <bdi dir="ltr">SessionStart</bdi> وارد زمینه می‌کند (پیش‌فرض: ۶)
-<bdi dir="ltr">export ECC_MAX_INJECTED_INSTINCTS</bdi>=<bdi dir="ltr">6</bdi>
+# سقف تعداد غریزه‌های آموخته‌شده‌ای که SessionStart وارد زمینه می‌کند (پیش‌فرض: ۶)
+export ECC_MAX_INJECTED_INSTINCTS=6
 
 # حداقل اطمینان لازم برای تزریق یک غریزه، از ۰ تا ۱ (پیش‌فرض: ۰.۷)
-<bdi dir="ltr">export ECC_INSTINCT_CONFIDENCE_THRESHOLD</bdi>=<bdi dir="ltr">0.7</bdi>
+export ECC_INSTINCT_CONFIDENCE_THRESHOLD=0.7
 
-# <bdi dir="ltr">SessionStart</bdi> غریزه‌های تزریق‌شده را بر اساس اطمینان + ارتباط پروژه/پشته رتبه‌بندی می‌کند
+# SessionStart غریزه‌های تزریق‌شده را بر اساس اطمینان + ارتباط پروژه/پشته رتبه‌بندی می‌کند
 # (پیش‌فرض: روشن). غریزه‌های مختص پروژه و غریزه‌هایی که حوزه/محرک آن‌ها
-# با پشته شناسایی‌شده (زبان‌ها، چارچوب‌ها و نشانگرهای <bdi dir="ltr">terraform/dbt</bdi>) مطابقت دارند،
+# با پشته شناسایی‌شده (زبان‌ها، چارچوب‌ها و نشانگرهای terraform/dbt) مطابقت دارند،
 # امتیاز اندکی برای نمایش بالاتر از موارد نامرتبط با اطمینان بیشتر دریافت می‌کنند.
-# برای رتبه‌بندی صرفاً بر اساس اطمینان، مقدار <bdi dir="ltr">off/false/0/no</bdi> را تنظیم کنید.
-<bdi dir="ltr">export ECC_INSTINCT_RELEVANCE_RANKING</bdi>=<bdi dir="ltr">on</bdi>
+# برای رتبه‌بندی صرفاً بر اساس اطمینان، مقدار off/false/0/no را تنظیم کنید.
+export ECC_INSTINCT_RELEVANCE_RANKING=on
 
-# هشدارهای زمینه/محدوده/حلقه را حفظ کنید اما برآورد هزینه نرخ <bdi dir="ltr">API</bdi> را خاموش کنید
-<bdi dir="ltr">export ECC_CONTEXT_MONITOR_COST_WARNINGS</bdi>=<bdi dir="ltr">off</bdi>
+# هشدارهای زمینه/محدوده/حلقه را حفظ کنید اما برآورد هزینه نرخ API را خاموش کنید
+export ECC_CONTEXT_MONITOR_COST_WARNINGS=off
 ~~~
 
 <p dir="rtl" align="right"><bdi dir="ltr">Windows PowerShell</bdi>:</p>
 
-~~~<bdi dir="ltr">powershell</bdi>
-[<bdi dir="ltr">Environment</bdi>]::<bdi dir="ltr">SetEnvironmentVariable</bdi>('<bdi dir="ltr">ECC_CONTEXT_MONITOR_COST_WARNINGS</bdi>', '<bdi dir="ltr">off</bdi>', '<bdi dir="ltr">User</bdi>')
-[<bdi dir="ltr">Environment</bdi>]::<bdi dir="ltr">SetEnvironmentVariable</bdi>('<bdi dir="ltr">ECC_SESSION_RETENTION_DAYS</bdi>', '<bdi dir="ltr">14</bdi>', '<bdi dir="ltr">User</bdi>')
+~~~powershell
+[Environment]::SetEnvironmentVariable('ECC_CONTEXT_MONITOR_COST_WARNINGS', 'off', 'User')
+[Environment]::SetEnvironmentVariable('ECC_SESSION_RETENTION_DAYS', '14', 'User')
 ~~~
 </details>
 
@@ -1765,9 +1765,9 @@
 
 <p dir="rtl" align="right"><bdi dir="ltr">Hook</bdi>های ماندگاری حافظه (خلاصه نشست‌ها، مهارت‌های آموخته‌شده، نام‌های مستعار نشست و معیارها) داده‌ها را در یک ریشه داده عامل ذخیره می‌کنند. به‌صورت پیش‌فرض این ریشه ~/.<bdi dir="ltr">claude</bdi> است. وقتی <bdi dir="ltr">ECC</bdi> را هم در <bdi dir="ltr">Claude Code</bdi> و هم در <bdi dir="ltr">Cursor</bdi> روی یک دستگاه استفاده می‌کنید، برای <bdi dir="ltr">Cursor</bdi> ریشه جداگانه‌ای تنظیم کنید تا دو محیط فایل‌های نشست یکدیگر را بازنویسی نکنند:</p>
 
-~~~<bdi dir="ltr">bash</bdi>
-# فقط مرز <bdi dir="ltr">Cursor</bdi> (<bdi dir="ltr">Claude Code</bdi> از ~/.<bdi dir="ltr">claude</bdi> پیش‌فرض استفاده می‌کند)
-<bdi dir="ltr">export ECC_AGENT_DATA_HOME</bdi>="$<bdi dir="ltr">HOME/.cursor/ecc</bdi>"
+~~~bash
+# فقط مرز Cursor (Claude Code از ~/.claude پیش‌فرض استفاده می‌کند)
+export ECC_AGENT_DATA_HOME="$HOME/.cursor/ecc"
 ~~~
 
 
@@ -1860,16 +1860,16 @@
 
 <p dir="rtl" align="right"><bdi dir="ltr">ECC</bdi> از <bdi dir="ltr">Cursor IDE</bdi> با <bdi dir="ltr">hook</bdi>ها، قواعد، عامل‌ها، مهارت‌ها، فرمان‌ها و پیکربندی‌های <bdi dir="ltr">MCP</bdi> سازگارشده با ساختار پروژه <bdi dir="ltr">Cursor</bdi> پشتیبانی می‌کند.</p>
 
-~~~<bdi dir="ltr">bash</bdi>
-# <bdi dir="ltr">macOS/Linux</bdi>
-./<bdi dir="ltr">install.sh</bdi> --<bdi dir="ltr">target cursor typescript</bdi>
-./<bdi dir="ltr">install.sh</bdi> --<bdi dir="ltr">target cursor python golang swift php</bdi>
+~~~bash
+# macOS/Linux
+./install.sh --target cursor typescript
+./install.sh --target cursor python golang swift php
 ~~~
 
-~~~<bdi dir="ltr">powershell</bdi>
-# <bdi dir="ltr">Windows PowerShell</bdi>
-.\<bdi dir="ltr">install.ps1</bdi> --<bdi dir="ltr">target cursor typescript</bdi>
-.\<bdi dir="ltr">install.ps1</bdi> --<bdi dir="ltr">target cursor python golang swift php</bdi>
+~~~powershell
+# Windows PowerShell
+.\install.ps1 --target cursor typescript
+.\install.ps1 --target cursor python golang swift php
 ~~~
 
 <h4 dir="rtl" align="right">موارد ارائه‌شده برای <bdi dir="ltr">Cursor</bdi></h4>
@@ -1936,8 +1936,8 @@
 
 <p dir="rtl" align="right">همچنان می‌توانید صریحاً بازنویسی کنید:</p>
 
-~~~<bdi dir="ltr">bash</bdi>
-<bdi dir="ltr">export ECC_AGENT_DATA_HOME</bdi>="$<bdi dir="ltr">HOME/.cursor/ecc</bdi>"
+~~~bash
+export ECC_AGENT_DATA_HOME="$HOME/.cursor/ecc"
 ~~~
 
 <p dir="rtl" align="right">برای <strong>اشتراک‌گذاری عمدی</strong> حافظه با <bdi dir="ltr">Claude Code</bdi>، <bdi dir="ltr">ECC_AGENT_DATA_HOME</bdi>=~/.<bdi dir="ltr">claude</bdi> را در <bdi dir="ltr">shell</bdi> یا در .<bdi dir="ltr">cursor/ecc-agent-data.json</bdi> تنظیم کنید.</p>
@@ -1949,8 +1949,8 @@
 <p dir="rtl" align="right"><bdi dir="ltr">Cursor</bdi> نسبت به <bdi dir="ltr">Claude Code</bdi> <strong>رویدادهای <bdi dir="ltr">hook</bdi> بیشتری دارد</strong> (۲۰ در برابر ۸). ماژول .<bdi dir="ltr">cursor/hooks/adapter.js</bdi>، <bdi dir="ltr">JSON</bdi> ورودی استاندارد <bdi dir="ltr">Cursor</bdi> را به قالب <bdi dir="ltr">Claude Code</bdi> تبدیل می‌کند و اجازه می‌دهد <bdi dir="ltr">scripts/hooks/</bdi>*.<bdi dir="ltr">js</bdi> موجود بدون تکثیر دوباره استفاده شوند. هر رویداد <bdi dir="ltr">Cursor</bdi> با یک <bdi dir="ltr">dispatcher</bdi> در سطح رویداد ثبت می‌شود تا بررسی‌های فعال به ترتیب قطعی اجرا شوند و با نسخه‌های <bdi dir="ltr">Cursor</bdi> که فقط نخستین ورودی منطبق را اجرا می‌کنند سازگار بمانند. آداپتور، محیط اجرای مشترک را هم از <bdi dir="ltr">checkout</bdi> مربوط به <bdi dir="ltr">ECC</bdi> و هم از درخت .<bdi dir="ltr">cursor/scripts/</bdi> پروژه نصب‌شده حل می‌کند.</p>
 
 ~~~
-<bdi dir="ltr">Cursor stdin JSON</bdi> -> <bdi dir="ltr">adapter.js</bdi> -> <bdi dir="ltr">transforms</bdi> -> <bdi dir="ltr">scripts/hooks/</bdi>*.<bdi dir="ltr">js</bdi>
-                                                (<bdi dir="ltr">shared with Claude Code</bdi>)
+Cursor stdin JSON -> adapter.js -> transforms -> scripts/hooks/*.js
+                                                (shared with Claude Code)
 ~~~
 
 <p dir="rtl" align="right"><bdi dir="ltr">Hook</bdi>های کلیدی:</p>
@@ -1966,11 +1966,11 @@
 
 <p dir="rtl" align="right">قواعد <bdi dir="ltr">Cursor</bdi> از <bdi dir="ltr">YAML frontmatter</bdi> با فیلدهای <bdi dir="ltr">description</bdi>، <bdi dir="ltr">globs</bdi> و <bdi dir="ltr">alwaysApply</bdi> استفاده می‌کنند:</p>
 
-~~~<bdi dir="ltr">yaml</bdi>
+~~~yaml
 ---
-<bdi dir="ltr">description</bdi>: "<bdi dir="ltr">TypeScript coding style extending common rules</bdi>"
-<bdi dir="ltr">globs</bdi>: ["**/*.<bdi dir="ltr">ts</bdi>", "**/*.<bdi dir="ltr">tsx</bdi>", "**/*.<bdi dir="ltr">js</bdi>", "**/*.<bdi dir="ltr">jsx</bdi>"]
-<bdi dir="ltr">alwaysApply: false</bdi>
+description: "TypeScript coding style extending common rules"
+globs: ["**/*.ts", "**/*.tsx", "**/*.js", "**/*.jsx"]
+alwaysApply: false
 ---
 ~~~
 </details>
@@ -1980,31 +1980,31 @@
 
 <p dir="rtl" align="right"><bdi dir="ltr">ECC</bdi> یک افزونه بومی <bdi dir="ltr">marketplace</bdi> پشتیبانی‌شده <bdi dir="ltr">Codex</bdi> و پیکربندی محلی مخزن را برای برنامه <bdi dir="ltr">macOS</bdi> و <bdi dir="ltr">CLI</bdi> ارائه می‌کند. افزونه بومی، مهارت‌های مشترک، پیکربندی <bdi dir="ltr">MCP</bdi> و زیرمجموعه <bdi dir="ltr">hook</bdi>های بازبینی‌شده را در خود دارد؛ <bdi dir="ltr">Codex</bdi> اعتماد به <bdi dir="ltr">hook</bdi>ها را تحت کنترل صریح کاربر نگه می‌دارد. مسیر همگام‌سازی قدیمی فقط برای سازگاری باقی مانده است. برای راهنمای ناوبری مخزن، مالکیت سطح‌ها و بسته‌بندی تفاوت‌های <bdi dir="ltr">PR</bdi>، از <a dir="auto" href="docs/CODEX-NAVIGATION-GUIDE.md"><bdi dir="ltr">docs/CODEX-NAVIGATION-GUIDE.md</bdi></a> شروع کنید.</p>
 
-~~~<bdi dir="ltr">bash</bdi>
-# نصب فعلی پیشنهادی: افزونه بومی <bdi dir="ltr">ECC</bdi> را از <bdi dir="ltr">marketplace</bdi> مخزن اضافه کنید
-<bdi dir="ltr">codex plugin marketplace add affaan-m/ECC</bdi>
-<bdi dir="ltr">codex plugin add ecc@ecc</bdi>
-<bdi dir="ltr">codex plugin list</bdi> --<bdi dir="ltr">json</bdi>
+~~~bash
+# نصب فعلی پیشنهادی: افزونه بومی ECC را از marketplace مخزن اضافه کنید
+codex plugin marketplace add affaan-m/ECC
+codex plugin add ecc@ecc
+codex plugin list --json
 
-# یا <bdi dir="ltr">Codex CLI</bdi> را در مخزن اجرا کنید: <bdi dir="ltr">AGENTS.md</bdi> و .<bdi dir="ltr">codex/</bdi> خودکار شناسایی می‌شوند
-<bdi dir="ltr">codex</bdi>
+# یا Codex CLI را در مخزن اجرا کنید: AGENTS.md و .codex/ خودکار شناسایی می‌شوند
+codex
 ~~~
 
 <p dir="rtl" align="right">سازگاری پیکربندی کپی‌شده قدیمی همچنان در صورت نیاز عمدی در دسترس است:</p>
 
-~~~<bdi dir="ltr">bash</bdi>
-# همگام‌سازی مدیریت‌شده فقط برای سازگاری در ~/.<bdi dir="ltr">codex</bdi>
-<bdi dir="ltr">npm install</bdi> && <bdi dir="ltr">bash scripts/sync-ecc-to-codex.sh</bdi>
+~~~bash
+# همگام‌سازی مدیریت‌شده فقط برای سازگاری در ~/.codex
+npm install && bash scripts/sync-ecc-to-codex.sh
 
 # یا فقط پیکربندی مرجع را دستی کپی کنید
-<bdi dir="ltr">cp</bdi> .<bdi dir="ltr">codex/config.toml</bdi> ~/.<bdi dir="ltr">codex/config.toml</bdi>
+cp .codex/config.toml ~/.codex/config.toml
 ~~~
 
 <p dir="rtl" align="right">همگام‌سازی عادی <bdi dir="ltr">MCP</bdi> تنظیمات سرور موجود را حفظ می‌کند و وقتی با توصیه <bdi dir="ltr">ECC</bdi> تفاوت داشته باشند هشدار می‌دهد. بنابراین ورودی موجود <bdi dir="ltr">chrome-devtools-mcp@latest</bdi> بدون تغییر باقی می‌ماند؛ صرفاً به‌روزرسانی مخزن باعث نمی‌شود نسخه پیشنهادی <bdi dir="ltr">chrome-devtools-mcp@1.10.1</bdi> اعمال شود. کاربران همگام‌سازی قدیمی می‌توانند تازه‌سازی را از <bdi dir="ltr">checkout</bdi> به‌روزشده <bdi dir="ltr">ECC</bdi> پیش‌نمایش و صریحاً اعمال کنند:</p>
 
-~~~<bdi dir="ltr">bash</bdi>
-<bdi dir="ltr">bash scripts/sync-ecc-to-codex.sh</bdi> --<bdi dir="ltr">dry-run</bdi> --<bdi dir="ltr">update-mcp</bdi>
-<bdi dir="ltr">bash scripts/sync-ecc-to-codex.sh</bdi> --<bdi dir="ltr">update-mcp</bdi>
+~~~bash
+bash scripts/sync-ecc-to-codex.sh --dry-run --update-mcp
+bash scripts/sync-ecc-to-codex.sh --update-mcp
 ~~~
 
 <p dir="rtl" align="right">پیش از اعمال، پیش‌نمایش را بررسی کنید: گزینه --<bdi dir="ltr">update-mcp</bdi> کل بخش سرور <bdi dir="ltr">chrome-devtools</bdi> پیشنهادی، از جمله آرگومان‌های سفارشی فرمان و تنظیمات تو‌در‌تو را جایگزین می‌کند. سرورهای نامرتبط مدیریت‌شده توسط کاربر در جای خود باقی می‌مانند. پیش‌فرض‌های بازنشسته مانند <bdi dir="ltr">Context7</bdi> با این پرچم تازه‌سازی یا مهاجرت نمی‌شوند.</p>
@@ -2104,12 +2104,12 @@
 
 <p dir="rtl" align="right"><bdi dir="ltr">ECC</bdi> از طریق یک آداپتور محافظه‌کارانه .<bdi dir="ltr">zed</bdi> برای تنظیمات محلی پروژه، قواعد تخت‌شده، عامل‌ها، فرمان‌ها و مهارت‌ها از <bdi dir="ltr">Zed</bdi> پشتیبانی می‌کند.</p>
 
-~~~<bdi dir="ltr">bash</bdi>
-./<bdi dir="ltr">install.sh</bdi> --<bdi dir="ltr">profile minimal</bdi> --<bdi dir="ltr">target zed</bdi>
+~~~bash
+./install.sh --profile minimal --target zed
 ~~~
 
-~~~<bdi dir="ltr">powershell</bdi>
-.\<bdi dir="ltr">install.ps1</bdi> --<bdi dir="ltr">profile minimal</bdi> --<bdi dir="ltr">target zed</bdi>
+~~~powershell
+.\install.ps1 --profile minimal --target zed
 ~~~
 
 <p dir="rtl" align="right">آداپتور فایل‌های مدیریت‌شده <bdi dir="ltr">ECC</bdi> را زیر .<bdi dir="ltr">zed/</bdi> می‌نویسد و اعتبارنامه‌های <bdi dir="ltr">BYOK/OpenRouter</bdi> را خارج از مخزن نگه می‌دارد. حساب یا کلیدهای <bdi dir="ltr">API</bdi> مربوط به <bdi dir="ltr">Zed</bdi> را از طریق رابط تنظیمات خود <bdi dir="ltr">Zed</bdi> یا تنظیمات محلی کاربر پیکربندی کنید.</p>
@@ -2120,9 +2120,9 @@
 
 <p dir="rtl" align="right"><bdi dir="ltr">ECC</bdi> یک یکپارچه‌سازی افزونه بتا برای <bdi dir="ltr">OpenCode</bdi> ارائه می‌کند که شامل دستورالعمل‌ها، زیرمجموعه‌ای از کاتالوگ، فرمان‌ها، ابزارهای سفارشی و رویدادهای <bdi dir="ltr">hook</bdi> است. این یکپارچه‌سازی برابری قابلیت با <bdi dir="ltr">Claude Code</bdi> ندارد. پیکربندی مرجع، انتخاب مدل کاربر در <bdi dir="ltr">OpenCode</bdi> را به ارث می‌برد و مدل ویژه یک ارائه‌دهنده را ثابت نمی‌کند.</p>
 
-~~~<bdi dir="ltr">bash</bdi>
-# نصب بازبینی‌شده <bdi dir="ltr">OpenCode</bdi> خود را در ریشه مخزن اجرا کنید
-<bdi dir="ltr">opencode</bdi>
+~~~bash
+# نصب بازبینی‌شده OpenCode خود را در ریشه مخزن اجرا کنید
+opencode
 ~~~
 
 <p dir="rtl" align="right">برای نصب، از <a dir="auto" href="https://opencode.ai/docs/">دستورالعمل‌های رسمی <bdi dir="ltr">OpenCode</bdi></a> استفاده کنید، یک نسخه دقیق انتخاب و پیش از اجرا آن را بررسی کنید. بسته <bdi dir="ltr">npm</bdi> بالادستی <bdi dir="ltr">opencode-ai</bdi> است، نه <bdi dir="ltr">opencode. ECC</bdi> نسخه‌ای از محیط اجرای <bdi dir="ltr">OpenCode</bdi> را که ممیزی شده باشد تأیید نمی‌کند.</p>
@@ -2165,21 +2165,21 @@
 <h4 dir="rtl" align="right">نصب افزونه</h4>
 
 <p dir="rtl" align="right"><strong>گزینه ۱: استفاده مستقیم</strong></p>
-~~~<bdi dir="ltr">bash</bdi>
-<bdi dir="ltr">cd ECC</bdi>
-<bdi dir="ltr">opencode</bdi>
+~~~bash
+cd ECC
+opencode
 ~~~
 
 <p dir="rtl" align="right"><strong>گزینه ۲: نصب به‌عنوان بسته <bdi dir="ltr">npm</bdi></strong></p>
-~~~<bdi dir="ltr">bash</bdi>
-<bdi dir="ltr">npm install ecc-universal@2.2.3</bdi>
+~~~bash
+npm install ecc-universal@2.2.3
 ~~~
 
 <p dir="rtl" align="right">سپس به <bdi dir="ltr">opencode.json</bdi> اضافه کنید:</p>
 
-~~~<bdi dir="ltr">json</bdi>
+~~~json
 {
-  "<bdi dir="ltr">plugin</bdi>": ["<bdi dir="ltr">ecc-universal</bdi>"]
+  "plugin": ["ecc-universal"]
 }
 ~~~
 
@@ -2266,19 +2266,19 @@
 
 <p dir="rtl" align="right">از آنجا که <bdi dir="ltr">ECC</bdi> زیرمجموعه‌ای از مهارت‌ها را در .<bdi dir="ltr">agents/skills/</bdi> همراه دارد، یک <bdi dir="ltr">Clone</bdi> ساده از این مخزن بدون هیچ پیکربندی‌ای توسط <bdi dir="ltr">Copilot CLI</bdi> شناسایی می‌شود:</p>
 
-~~~<bdi dir="ltr">bash</bdi>
-<bdi dir="ltr">git clone https://github.com/affaan-m/ECC.git</bdi> && <bdi dir="ltr">cd ECC</bdi>
-<bdi dir="ltr">copilot skill list</bdi>
-# موجودی به <bdi dir="ltr">checkout</bdi> و نسخه <bdi dir="ltr">CLI</bdi> بستگی دارد.
+~~~bash
+git clone https://github.com/affaan-m/ECC.git && cd ECC
+copilot skill list
+# موجودی به checkout و نسخه CLI بستگی دارد.
 ~~~
 
 <p dir="rtl" align="right">در <bdi dir="ltr">checkout</bdi> مشارکت‌کننده در سپتامبر ۲۰۲۶، <bdi dir="ltr">Copilot CLI</bdi> نسخه <bdi dir="ltr">1.0.83</bdi> همه ۴۲ مورد را در بخش <bdi dir="ltr">Project skills</bdi> با <bdi dir="ltr">source</bdi> برابر <bdi dir="ltr">project</bdi> و <bdi dir="ltr">enabled</bdi> برابر <bdi dir="ltr">true</bdi> گزارش کرد. سه مورد از .<bdi dir="ltr">claude/commands/</bdi> فایل‌های فرمان <bdi dir="ltr">Claude</bdi> هستند که <bdi dir="ltr">Copilot</bdi> آن‌ها را به‌عنوان مهارت نمایش می‌دهد؛ مسیر گزارش‌شده آن‌ها به پوشه .<bdi dir="ltr">claude/commands</bdi> اشاره می‌کند، نه زیرپوشه مستقل هر مهارت.</p>
 
 <p dir="rtl" align="right">برای بررسی با یک <bdi dir="ltr">CLI</bdi> توزیع‌شده از طریق <bdi dir="ltr">npm</bdi> به‌صورت موقت، نسخه ثابت را روی یک <bdi dir="ltr">Clone</bdi> دورریختنی اجرا کنید:</p>
 
-~~~<bdi dir="ltr">bash</bdi>
-<bdi dir="ltr">git clone</bdi> --<bdi dir="ltr">depth 1 https://github.com/affaan-m/ECC.git</bdi> && <bdi dir="ltr">cd ECC</bdi>
-<bdi dir="ltr">npx</bdi> -<bdi dir="ltr">y</bdi> @<bdi dir="ltr">github/copilot@1.0.82 skill list</bdi> --<bdi dir="ltr">json</bdi> | <bdi dir="ltr">jq</bdi> '[.[] | <bdi dir="ltr">select</bdi>(.<bdi dir="ltr">source</bdi>=="<bdi dir="ltr">project</bdi>")] | <bdi dir="ltr">length</bdi>'
+~~~bash
+git clone --depth 1 https://github.com/affaan-m/ECC.git && cd ECC
+npx -y @github/copilot@1.0.82 skill list --json | jq '[.[] | select(.source=="project")] | length'
 # موجودی فعلی را بشمارید و تعداد ثابت را فرض نکنید.
 ~~~
 
@@ -2286,12 +2286,12 @@
 
 <p dir="rtl" align="right">برای نمایش کل کاتالوگ، <bdi dir="ltr">skills/</bdi> را در محلی قرار دهید که <bdi dir="ltr">Copilot CLI</bdi> جست‌وجو می‌کند:</p>
 
-~~~<bdi dir="ltr">bash</bdi>
-<bdi dir="ltr">mkdir</bdi> -<bdi dir="ltr">p</bdi> .<bdi dir="ltr">github/skills</bdi>
-<bdi dir="ltr">cp</bdi> -<bdi dir="ltr">r skills/</bdi>. .<bdi dir="ltr">github/skills/</bdi>
-<bdi dir="ltr">copilot skill list</bdi> --<bdi dir="ltr">json</bdi> > <bdi dir="ltr">copilot-skills.json</bdi>
-<bdi dir="ltr">jq</bdi> '[.[] | <bdi dir="ltr">select</bdi>(.<bdi dir="ltr">path</bdi> | <bdi dir="ltr">contains</bdi>(".<bdi dir="ltr">github/skills</bdi>"))] | <bdi dir="ltr">length</bdi>' <bdi dir="ltr">copilot-skills.json</bdi>
-# با کاتالوگ <bdi dir="ltr">canonical</bdi> مهارت‌های فعلی مقایسه کنید.
+~~~bash
+mkdir -p .github/skills
+cp -r skills/. .github/skills/
+copilot skill list --json > copilot-skills.json
+jq '[.[] | select(.path | contains(".github/skills"))] | length' copilot-skills.json
+# با کاتالوگ canonical مهارت‌های فعلی مقایسه کنید.
 ~~~
 
 <p dir="rtl" align="right">به‌جای <bdi dir="ltr">source</bdi>، مسیر را فیلتر کنید: <bdi dir="ltr">CLI</bdi> می‌تواند مهارت‌ها را از محل‌های دیگر پروژه نیز کشف کند و ورودی‌هایی با نام مهارت یکسان را <bdi dir="ltr">deduplicate</bdi> می‌کند. تعدادها به <bdi dir="ltr">checkout</bdi> و نسخه <bdi dir="ltr">CLI</bdi> بستگی دارند. هدایت خروجی فایل همچنین از مشکل خروجی <bdi dir="ltr">JSON</bdi> بزرگ و ناقص که با <bdi dir="ltr">Copilot CLI</bdi> نسخه <bdi dir="ltr">1.0.82</bdi> روی <bdi dir="ltr">macOS</bdi> مشاهده شده بود جلوگیری می‌کند.</p>
@@ -2300,9 +2300,9 @@
 
 <p dir="rtl" align="right">عامل‌ها نیز به همین شکل کار می‌کنند:</p>
 
-~~~<bdi dir="ltr">bash</bdi>
-./<bdi dir="ltr">install.sh</bdi> --<bdi dir="ltr">profile full</bdi> --<bdi dir="ltr">target copilot</bdi>
-<bdi dir="ltr">copilot</bdi> --<bdi dir="ltr">agent architect</bdi> -<bdi dir="ltr">p</bdi> "<bdi dir="ltr">Review this module</bdi>'<bdi dir="ltr">s boundaries</bdi>"
+~~~bash
+./install.sh --profile full --target copilot
+copilot --agent architect -p "Review this module's boundaries"
 ~~~
 
 <p dir="rtl" align="right">مشارکت‌کننده کشف بومی را با <bdi dir="ltr">Copilot CLI</bdi> نسخه <bdi dir="ltr">1.0.83</bdi> تأیید کرده است. فایل‌های عامل کپی‌شده دستی که نام مدل <bdi dir="ltr">Claude</bdi> (<bdi dir="ltr">model: opus</bdi> یا <bdi dir="ltr">model: sonnet</bdi>) را اعلام می‌کنند هشدار می‌دهند و به مدل پیش‌فرض نشست بازمی‌گردند؛ بنابراین اگر می‌خواهید مدلی را ثابت کنید، <bdi dir="ltr">model</bdi>: را حذف یا نگاشت کنید.</p>
@@ -2312,9 +2312,9 @@
 
 <p dir="rtl" align="right">مراحل بالا فایل‌ها را دستی کپی می‌کنند. مقصد نصب <bdi dir="ltr">copilot</bdi> همین جای‌گذاری را انجام می‌دهد و علاوه بر آن <bdi dir="ltr">frontmatter</bdi> عامل‌ها را بازنویسی می‌کند تا هشداری نمایش داده نشود:</p>
 
-~~~<bdi dir="ltr">bash</bdi>
-./<bdi dir="ltr">install.sh</bdi> --<bdi dir="ltr">profile full</bdi> --<bdi dir="ltr">target copilot</bdi>
-# <bdi dir="ltr">Windows</bdi>: ./<bdi dir="ltr">install.ps1</bdi> --<bdi dir="ltr">profile full</bdi> --<bdi dir="ltr">target copilot</bdi>
+~~~bash
+./install.sh --profile full --target copilot
+# Windows: ./install.ps1 --profile full --target copilot
 ~~~
 
 <p dir="rtl" align="right">این فرمان مهارت‌ها را در .<bdi dir="ltr">github/skills/</bdi>، عامل‌ها را در .<bdi dir="ltr">github/agents/</bdi> و یک فایل وضعیت نصب را در .<bdi dir="ltr">github/ecc-install-state.json</bdi> می‌نویسد. هیچ فایلی خارج از .<bdi dir="ltr">github/</bdi> نوشته نمی‌شود.</p>
@@ -2410,13 +2410,13 @@
 
 <p dir="rtl" align="right">به فایل ~/.<bdi dir="ltr">claude/settings.json</bdi> اضافه کنید:</p>
 
-~~~<bdi dir="ltr">json</bdi>
+~~~json
 {
-  "<bdi dir="ltr">model</bdi>": "<bdi dir="ltr">sonnet</bdi>",
-  "<bdi dir="ltr">env</bdi>": {
-    "<bdi dir="ltr">CLAUDE_CODE_EFFORT_LEVEL</bdi>": "<bdi dir="ltr">medium</bdi>",
-    "<bdi dir="ltr">CLAUDE_AUTOCOMPACT_PCT_OVERRIDE</bdi>": "<bdi dir="ltr">50</bdi>",
-    "<bdi dir="ltr">CLAUDE_CODE_SUBAGENT_MODEL</bdi>": "<bdi dir="ltr">haiku</bdi>"
+  "model": "sonnet",
+  "env": {
+    "CLAUDE_CODE_EFFORT_LEVEL": "medium",
+    "CLAUDE_AUTOCOMPACT_PCT_OVERRIDE": "50",
+    "CLAUDE_CODE_SUBAGENT_MODEL": "haiku"
   }
 }
 ~~~
@@ -2461,7 +2461,7 @@
 <p dir="rtl" align="right">فقط زمانی به <bdi dir="ltr">Opus</bdi> تغییر دهید که به استدلال عمیق معماری نیاز دارید:</p>
 
 ~~~
-/<bdi dir="ltr">model opus</bdi>
+/model opus
 ~~~
 </details>
 
@@ -2543,8 +2543,8 @@
 <p dir="rtl" align="right"><strong>حداقل نسخه: <bdi dir="ltr">v2.1.0</bdi> یا جدیدتر.</strong> افزونه به‌دلیل تغییرات نحوه مدیریت <bdi dir="ltr">hook</bdi>ها در سیستم افزونه، به <bdi dir="ltr">Claude Code CLI</bdi> نسخه <bdi dir="ltr">2.1.0</bdi> یا بالاتر نیاز دارد.</p>
 
 <p dir="rtl" align="right">نسخه خود را بررسی کنید:</p>
-~~~<bdi dir="ltr">bash</bdi>
-<bdi dir="ltr">claude</bdi> --<bdi dir="ltr">version</bdi>
+~~~bash
+claude --version
 ~~~
 
 <h3 dir="rtl" align="right">مهم: رفتار بارگذاری خودکار <bdi dir="ltr">hook</bdi>ها</h3>
@@ -2554,7 +2554,7 @@
 <p dir="rtl" align="right"><bdi dir="ltr">Claude Code</bdi> نسخه <bdi dir="ltr">2.1</bdi> به بعد، <bdi dir="ltr">hooks/hooks.json</bdi> را از هر افزونه نصب‌شده طبق قرارداد <strong>به‌صورت خودکار بارگذاری می‌کند</strong>. تعریف صریح آن در <bdi dir="ltr">plugin.json</bdi> باعث خطای تشخیص تکراری می‌شود:</p>
 
 ~~~
-<bdi dir="ltr">Duplicate hooks file detected</bdi>: ./<bdi dir="ltr">hooks/hooks.json resolves to already-loaded file</bdi>
+Duplicate hooks file detected: ./hooks/hooks.json resolves to already-loaded file
 ~~~
 
 <p dir="rtl" align="right"><strong>تاریخچه:</strong> این موضوع باعث چرخه‌های تکراری اصلاح/بازگشت در این مخزن شده است (<a dir="auto" href="https://github.com/affaan-m/ECC/issues/29">#<bdi dir="ltr">29</bdi></a>، <a dir="auto" href="https://github.com/affaan-m/ECC/issues/52">#<bdi dir="ltr">52</bdi></a>، <a dir="auto" href="https://github.com/affaan-m/ECC/issues/103">#<bdi dir="ltr">103</bdi></a>). رفتار میان نسخه‌های <bdi dir="ltr">Claude Code</bdi> تغییر کرد و باعث سردرگمی شد. اکنون یک آزمون رگرسیون وجود دارد تا از بازگشت دوباره این مشکل جلوگیری کند.</p>
@@ -2577,8 +2577,8 @@
 
 <p dir="rtl" align="right">یک پروژه را با فایل اجرایی <bdi dir="ltr">AgentShield</bdi> که از قبل نصب و بازبینی شده است اسکن کنید (بخش <a dir="auto" href="#agentshield-runner-provenance">منشأ <bdi dir="ltr">runner</bdi></a> را ببینید):</p>
 
-~~~<bdi dir="ltr">bash</bdi>
-<bdi dir="ltr">agentshield scan</bdi> --<bdi dir="ltr">path</bdi> .
+~~~bash
+agentshield scan --path .
 ~~~
 
 <ul dir="rtl" align="right">
@@ -2620,9 +2620,9 @@
 
 <p dir="rtl" align="right">برای تحلیل محلی بدون سرویس خارجی از فرمان /<bdi dir="ltr">skill-create</bdi> استفاده کنید:</p>
 
-~~~<bdi dir="ltr">bash</bdi>
-/<bdi dir="ltr">skill-create</bdi>                    # تحلیل مخزن فعلی
-/<bdi dir="ltr">skill-create</bdi> --<bdi dir="ltr">instincts</bdi>        # همچنین غریزه‌هایی برای <bdi dir="ltr">continuous-learning-v2</bdi> تولید می‌کند
+~~~bash
+/skill-create                    # تحلیل مخزن فعلی
+/skill-create --instincts        # همچنین غریزه‌هایی برای continuous-learning-v2 تولید می‌کند
 ~~~
 
 <p dir="rtl" align="right">این فرمان تاریخچه <bdi dir="ltr">Git</bdi> شما را به‌صورت محلی تحلیل می‌کند و فایل‌های <bdi dir="ltr">SKILL.md</bdi> می‌سازد.</p>
@@ -2633,9 +2633,9 @@
 
 <p dir="rtl" align="right"><a dir="auto" href="https://github.com/apps/ecc-tools">نصب برنامه <bdi dir="ltr">ECC Tools</bdi> در <bdi dir="ltr">GitHub</bdi></a> | <a dir="auto" href="https://ecc.tools"><bdi dir="ltr">ecc.tools</bdi></a></p>
 
-~~~<bdi dir="ltr">bash</bdi>
-# روی هر <bdi dir="ltr">issue</bdi> نظر بگذارید:
-/<bdi dir="ltr">ecc-tools analyze</bdi>
+~~~bash
+# روی هر issue نظر بگذارید:
+/ecc-tools analyze
 ~~~
 
 <p dir="rtl" align="right">هر دو گزینه موارد زیر را ایجاد می‌کنند:</p>
@@ -2656,18 +2656,18 @@
 <a id="agentshield-runner-provenance"></a>
 <p dir="rtl" align="right"><strong>منشأ <bdi dir="ltr">runner</bdi>:</strong> این فرمان‌ها به فایل اجرایی <bdi dir="ltr">AgentShield</bdi> نیاز دارند که از قبل از بسته <bdi dir="ltr">ecc-agentshield</bdi> نصب و بازبینی شده باشد. <a dir="auto" href="https://www.npmjs.com/package/ecc-agentshield">بسته رسمی</a> <bdi dir="ltr">CLI</bdi> با نام <bdi dir="ltr">agentshield</bdi> را مستند می‌کند. نسخه انتخاب‌شده، منبع بازبینی‌شده و یکپارچگی تأییدشده بسته را در سوابق نصب خود ثبت کنید. انتشار در <bdi dir="ltr">registry</bdi> به‌تنهایی ممیزی را اثبات نمی‌کند؛ <bdi dir="ltr">ECC</bdi> در اینجا نسخه ثابت و ممیزی‌شده <bdi dir="ltr">AgentShield</bdi> ارائه نمی‌کند. دانلود یک‌باره و بدون نسخه را جایگزین آن نکنید. /<bdi dir="ltr">security-scan</bdi> راهنمای گردش‌کار است و همین پیش‌نیاز <bdi dir="ltr">runner</bdi> را دارد.</p>
 
-~~~<bdi dir="ltr">bash</bdi>
+~~~bash
 # فقط پوشه پروژه موردنظر را اسکن کنید
-<bdi dir="ltr">agentshield scan</bdi> --<bdi dir="ltr">path</bdi> .
+agentshield scan --path .
 
 # اصلاح خودکار موارد ایمن
-<bdi dir="ltr">agentshield scan</bdi> --<bdi dir="ltr">path</bdi> . --<bdi dir="ltr">fix</bdi>
+agentshield scan --path . --fix
 
-# تحلیل عمیق با سه عامل <bdi dir="ltr">Opus 4.6</bdi>
-<bdi dir="ltr">agentshield scan</bdi> --<bdi dir="ltr">path</bdi> . --<bdi dir="ltr">opus</bdi> --<bdi dir="ltr">stream</bdi>
+# تحلیل عمیق با سه عامل Opus 4.6
+agentshield scan --path . --opus --stream
 
 # تولید پیکربندی امن از ابتدا
-<bdi dir="ltr">agentshield init</bdi>
+agentshield init
 ~~~
 
 <p dir="rtl" align="right"><strong>موارد اسکن‌شده:</strong> <bdi dir="ltr">CLAUDE.md</bdi>، <bdi dir="ltr">settings.json</bdi>، پیکربندی‌های <bdi dir="ltr">MCP</bdi>، <bdi dir="ltr">hook</bdi>ها، تعریف عامل‌ها و مهارت‌ها در پنج دسته: شناسایی اسرار (۱۴ الگو)، ممیزی مجوزها، تحلیل تزریق <bdi dir="ltr">hook</bdi>، پروفایل‌سازی ریسک سرور <bdi dir="ltr">MCP</bdi> و بازبینی پیکربندی عامل.</p>
@@ -2686,11 +2686,11 @@
 
 <p dir="rtl" align="right">سامانه یادگیری مبتنی بر غریزه، الگوهای شما را به‌صورت خودکار یاد می‌گیرد:</p>
 
-~~~<bdi dir="ltr">bash</bdi>
-/<bdi dir="ltr">instinct-status</bdi>        # نمایش غریزه‌های آموخته‌شده همراه با اطمینان
-/<bdi dir="ltr">instinct-import</bdi> <file> # واردکردن غریزه‌ها از دیگران
-/<bdi dir="ltr">instinct-export</bdi>        # صادرکردن غریزه‌ها برای اشتراک‌گذاری
-/<bdi dir="ltr">evolve</bdi>                 # خوشه‌بندی غریزه‌های مرتبط در قالب مهارت
+~~~bash
+/instinct-status        # نمایش غریزه‌های آموخته‌شده همراه با اطمینان
+/instinct-import <file> # واردکردن غریزه‌ها از دیگران
+/instinct-export        # صادرکردن غریزه‌ها برای اشتراک‌گذاری
+/evolve                 # خوشه‌بندی غریزه‌های مرتبط در قالب مهارت
 ~~~
 
 <p dir="rtl" align="right">برای مستندات کامل، <bdi dir="ltr">skills/continuous-learning-v2/</bdi> را ببینید. پوشه <bdi dir="ltr">continuous-learning/</bdi> را فقط زمانی نگه دارید که عمداً گردش‌کار قدیمی <bdi dir="ltr">v1</bdi> مبتنی بر <bdi dir="ltr">hook</bdi> توقف و مهارت آموخته‌شده را می‌خواهید.</p>
@@ -2724,8 +2724,8 @@
 
 <p dir="rtl" align="right">بررسی <bdi dir="ltr">cache</bdi> را از یک <bdi dir="ltr">checkout</bdi> مربوط به <bdi dir="ltr">ECC</bdi> اجرا کنید:</p>
 
-~~~<bdi dir="ltr">bash</bdi>
-<bdi dir="ltr">node scripts/codex/check-plugin-cache.js</bdi>
+~~~bash
+node scripts/codex/check-plugin-cache.js
 ~~~
 
 <p dir="rtl" align="right">اگر ارجاع‌های والد حل‌نشده گزارش شدند، <bdi dir="ltr">cache</bdi> بومی را با <bdi dir="ltr">codex plugin marketplace upgrade ecc</bdi> تازه‌سازی کنید، دوباره <bdi dir="ltr">codex plugin add ecc@ecc</bdi> را اجرا کنید و <bdi dir="ltr">Codex</bdi> را راه‌اندازی مجدد کنید. ثبت در <bdi dir="ltr">codex plugin list</bdi> ورودی <bdi dir="ltr">marketplace</bdi> را تأیید می‌کند، درحالی‌که بررسی <bdi dir="ltr">cache</bdi> اطمینان می‌دهد <bdi dir="ltr">manifest</bdi> نصب‌شده می‌تواند مهارت‌ها، پیکربندی <bdi dir="ltr">MCP</bdi> و دارایی‌ها را پیدا کند. فقط زمانی از <bdi dir="ltr">bash scripts/sync-ecc-to-codex.sh</bdi> استفاده کنید که عمداً به مسیر سازگاری قدیمی مبتنی بر پیکربندی کپی‌شده نیاز دارید.</p>
@@ -2739,14 +2739,14 @@
 
 <p dir="rtl" align="right">این افزونه شامل مجموعه آزمون جامع است:</p>
 
-~~~<bdi dir="ltr">bash</bdi>
+~~~bash
 # اجرای همه آزمون‌ها
-<bdi dir="ltr">node tests/run-all.js</bdi>
+node tests/run-all.js
 
 # اجرای فایل‌های آزمون جداگانه
-<bdi dir="ltr">node tests/lib/utils.test.js</bdi>
-<bdi dir="ltr">node tests/lib/package-manager.test.js</bdi>
-<bdi dir="ltr">node tests/hooks/hooks.test.js</bdi>
+node tests/lib/utils.test.js
+node tests/lib/package-manager.test.js
+node tests/hooks/hooks.test.js
 ~~~
 
 
