@@ -707,3 +707,181 @@ node scripts/uninstall.js
 ~~~text
 /plan "Add authentication"
 ~~~
+
+
+شِم‌های بازنشسته در پوشه legacy-command-shims/ قرار دارند. فایل‌های جداگانه را فقط زمانی از آنجا کپی کنید که هنوز به نام‌های قدیمی مانند /tdd نیاز دارید.
+</details>
+
+<details>
+<summary><strong>کدام عامل را باید استفاده کنم؟</strong></summary>
+
+مهارت‌ها سطح اصلی گردش‌کار هستند؛ ورودی‌های slash نگهداری‌شده نیز برای گردش‌کارهایی که با فرمان شروع می‌شوند همچنان در دسترس‌اند.
+
+| می‌خواهم... | از این سطح استفاده کنم | عامل مورد استفاده |
+|--------------|-----------------|------------|
+| قابلیت جدیدی برنامه‌ریزی کنم | /ecc:plan "Add auth" | planner |
+| معماری سیستم را طراحی کنم | /ecc:plan + عامل architect | architect |
+| ابتدا آزمون بنویسم و سپس کد را پیاده‌سازی کنم | مهارت tdd-workflow | tdd-guide |
+| کدی را که نوشته‌ام بازبینی کنم | /code-review | code-reviewer |
+| یک issue در GitHub را بررسی کنم | /ecc:issue-review (افزونه)، /issue-review (نصب دستی) | — (مهارت issue-review) |
+| ساخت ناموفق را تعمیر کنم | /build-fix | build-error-resolver |
+| آزمون‌های end-to-end اجرا کنم | مهارت e2e-testing | e2e-runner |
+| آسیب‌پذیری‌های امنیتی را پیدا کنم | /security-scan | security-reviewer |
+| کد مرده را حذف کنم | /refactor-clean | refactor-cleaner |
+| مستندات را به‌روزرسانی کنم | /update-docs | doc-updater |
+| کد Go را بازبینی کنم | /go-review | go-reviewer |
+| کد Python را بازبینی کنم | /python-review | python-reviewer |
+| کد F# را بازبینی کنم | مستقیماً fsharp-reviewer را فراخوانی کنید | fsharp-reviewer |
+| کد TypeScript/JavaScript را بازبینی کنم | مستقیماً typescript-reviewer را فراخوانی کنید | typescript-reviewer |
+| برنامه HarmonyOS توسعه دهم | مستقیماً harmonyos-app-resolver را فراخوانی کنید | harmonyos-app-resolver |
+| پرس‌وجوهای پایگاه داده را ممیزی کنم | واگذاری خودکار | database-reviewer |
+| تغییرات ML در محیط عملیاتی را بازبینی کنم | مهارت mle-workflow + عامل mle-reviewer | mle-reviewer |
+
+</details>
+
+<details>
+<summary><strong>گردش‌کارهای رایج</strong></summary>
+
+شکل‌های slash زیر در جاهایی نمایش داده شده‌اند که هنوز بخشی از سطح فرمان‌های نگهداری‌شده هستند. شِم‌های کوتاه‌نام بازنشسته مانند /tdd و /eval فقط برای فعال‌سازی صریح در legacy-command-shims/ قرار دارند.
+
+**شروع یک قابلیت جدید:**
+~~~
+/ecc:plan "Add user authentication with OAuth"
+                                              -> planner نقشه اجرای قابلیت را می‌سازد
+مهارت tdd-workflow                            -> tdd-guide الزام نوشتن آزمون پیش از کد را اعمال می‌کند
+/code-review                                  -> code-reviewer کار شما را بررسی می‌کند
+~~~
+
+**رفع یک باگ:**
+~~~
+مهارت tdd-workflow                            -> tdd-guide: یک آزمون ناموفق بنویسید که باگ را بازتولید کند
+                                              -> اصلاح را پیاده‌سازی کنید و موفقیت آزمون را بررسی کنید
+/code-review                                  -> code-reviewer: پس‌رفت‌ها را پیدا می‌کند
+~~~
+
+**آماده‌سازی برای محیط عملیاتی:**
+~~~
+/security-scan                                -> security-reviewer: ممیزی OWASP Top 10
+مهارت e2e-testing                             -> e2e-runner: آزمون جریان‌های حیاتی کاربر
+/test-coverage                                -> پوشش ۸۰٪ یا بیشتر را بررسی کنید
+~~~
+</details>
+
+## مدل‌های خودمیزبان و endpointهای سفارشی
+
+ECC از طریق پیکربندی معمول هر محیط عامل کار می‌کند؛ بنابراین می‌توانید بدون تغییر گردش‌کارهای ECC از ارائه‌دهنده رسمی، endpoint سفارشی سازگار یا درگاه مدل، یا یک مدل خودمیزبان استفاده کنید.
+
+برای Claude Code، ECC تنظیمات انتقال میزبانی‌شده توسط Anthropic را به‌صورت ثابت در کد قرار نمی‌دهد. نمونه حداقلی درگاه:
+
+~~~bash
+export ANTHROPIC_BASE_URL=https://your-gateway.example.com
+export ANTHROPIC_AUTH_TOKEN=your-token
+claude
+~~~
+
+اگر درگاه شما نام مدل‌ها را تغییر می‌دهد، این موضوع را در Claude Code پیکربندی کنید، نه در ECC. پس از اینکه CLI با نام claude درست کار می‌کند، hookها، مهارت‌ها، فرمان‌ها و قواعد ECC مستقل از ارائه‌دهنده مدل هستند. مستندات [درگاه LLM](https://docs.anthropic.com/en/docs/claude-code/llm-gateway) و [پیکربندی مدل](https://docs.anthropic.com/en/docs/claude-code/model-config) شرکت Anthropic را ببینید.
+
+هر مدل متن‌باز را می‌توانید پشت آن درگاه با محاسبات و راه‌اندازی سرویس‌دهی جداگانه اجرا یا خودمیزبانی کنید. اگر به ظرفیت GPU نیاز دارید، [Itô](https://compute.itomarkets.com) حامی ترجیحی ECC برای محاسبات است؛ هر ارائه‌دهنده GPU دیگری نیز قابل استفاده است. پیوند حمایت مالی غیرفعال است: RFQ ارسال نمی‌کند، ظرفیت رزرو نمی‌کند، منابع محاسباتی فراهم نمی‌کند و سرویس‌دهی را پیکربندی نمی‌کند. در مقابل، فرمان ecc ito find کلاینت canonical پیکربندی‌شده Itô را به‌صورت صریح فراخوانی می‌کند و یک RFQ زنده و احرازشده ارسال می‌کند؛ اما ظرفیت رزرو نمی‌کند. استنتاج مدیریت‌شده از طریق Itô هنوز فعال نشده است.
+
+### میزبانی Kimi با ECC و ظرفیت محاسباتی Itô
+
+محیط عامل Kimi Code و لایه سرویس‌دهی مدل از یکدیگر جدا هستند. ECC محیط عامل را پیکربندی می‌کند؛ شما یک endpoint API فراهم می‌کنید ([دریافت کلید API از Kimi](https://platform.kimi.ai?aff=ecc)) یا یک مدل Kimi با وزن‌های باز را روی ظرفیت GPU خود میزبانی می‌کنید. این آداپتور با Kimi Code نسخه 0.31.x (بسته @moonshot-ai/kimi-code) راستی‌آزمایی شده است:
+
+<table aria-label="مسیر مدل محلی Kimi" width="100%">
+<tr>
+<td width="33%" align="center">
+  <a href="https://compute.itomarkets.com">
+    <picture><source media="(prefers-color-scheme: light)" srcset="assets/images/sponsors/ito-transparent-light.png" /><img src="assets/images/sponsors/ito-transparent.png" width="92" alt="Itô Markets" /></picture><br />
+    <strong>۱. ظرفیت GPU تهیه کنید</strong>
+  </a><br />
+  <sub>از Itô یا هر ارائه‌دهنده GPU استفاده کنید.</sub>
+</td>
+<td width="33%" align="center">
+  <a href="https://www.moonshot.ai">
+    <picture><source media="(prefers-color-scheme: dark)" srcset="assets/images/sponsors/moonshot-dark.png" /><img src="assets/images/sponsors/moonshot.png" width="126" alt="Moonshot AI - Kimi" /></picture><br />
+    <strong>۲. Kimi را سرو کنید</strong>
+  </a><br />
+  <sub>Checkpoint انتخاب‌شده را از طریق یک endpoint سازگار ارائه کنید.</sub>
+</td>
+<td width="33%" align="center">
+  <a href=".kimi/README.md">
+    <img src="assets/images/community/ecc-tools-mark.svg" height="52" alt="ECC Tools" /><br />
+    <strong>۳. Kimi Code را با ECC اجرا کنید</strong>
+  </a><br />
+  <sub>دستورالعمل‌ها و مهارت‌های پروژه را نصب کنید، سپس Kimi Code را آغاز کنید.</sub>
+</td>
+</tr>
+</table>
+
+endpoint را طبق [راهنمای رسمی ارائه‌دهنده Kimi Code](https://moonshotai.github.io/kimi-cli/en/configuration/providers.html) پیکربندی کنید، سپس ECC را نصب کنید:
+
+~~~bash
+bash ./install.sh --target kimi --profile minimal
+node scripts/ecc.js doctor --target kimi
+kimi
+~~~
+
+Kimi Code دستورالعمل‌های نصب‌شده در .kimi-code/AGENTS.md و گردش‌کارهای .kimi-code/skills/ را به‌صورت بومی کشف می‌کند؛ مسیر سطح پروژه .agents/skills/ نیز محل رسمی دیگری برای کشف است. ECC ورودی‌های MCP پروژه را با ایمنی در .kimi-code/mcp.json ادغام می‌کند و فایل سطح کاربر ~/.kimi-code/config.toml را تغییر نمی‌دهد. Kimi Code از hookهای بومی پشتیبانی می‌کند، اما آداپتور مدیریت‌شده فعلی ECC برای پروژه آن‌ها را پیکربندی نمی‌کند؛ بنابراین این نصب‌کننده پروفایل hook برای Kimi ارائه نمی‌دهد. آزمون dry-run و مجموعه رگرسیون بررسی می‌کنند که همه نوشتن‌های مدیریت‌شده Kimi در ریشه محلی پروژه یعنی .kimi-code/ باقی بمانند.
+
+### پل CLI برای محاسبات Itô
+
+فرمان ecc ito کار را به کلاینت canonical جداگانه Itô واگذار می‌کند؛ ECC کلاینت API دومی را نگهداری نمی‌کند. فرمان ecc ito login [--no-browser] احراز هویت دستگاه را انجام می‌دهد، به‌صورت پیش‌فرض صفحه تأیید Itô را باز می‌کند و یک توکن دستگاه را در macOS Keychain ذخیره می‌کند؛ گزینه --no-browser از انتقال به صفحه مرورگر جلوگیری می‌کند. خود ECC هیچ خودکارسازی مرورگری انجام نمی‌دهد. فرمان ecc ito auth فقط برای اعتبارسنجی است و --no-browser را رد می‌کند. عملیات موجود عبارت‌اند از ecc ito login، ecc ito auth، ecc ito find، ecc ito status و ecc ito evals که به‌صورت جداگانه کنترل می‌شود. ابزارهای MCP متناظر عبارت‌اند از ito_auth، ito_find و ito_status؛ ابزار ito_auth اعتبارنامه‌های موجود را اعتبارسنجی می‌کند و ارزیابی صلاحیت node فقط از طریق CLI انجام می‌شود.
+
+بسته ito-compute-cli هنوز منتشر نشده است. آن را به‌صورت محلی از مخزن runtime مربوط به Itô بسازید (تا زمان سخت‌سازی میزکار خصوصی است و شرکای طراحی دسترسی دارند)؛ در مسیر cli/ito-compute-cli، فرمان‌های npm ci و npm run check را اجرا کنید، سپس ECC_ITO_CLI_EXECUTABLE را روی مسیر مطلق dist/bin/ito.js همان build تنظیم کنید. ورود هرگز ITO_API_KEY را به ارث نمی‌برد؛ فرمان‌های auth، find و status در صورت پیکربندی، ITO_API_KEY را مستقیماً عبور می‌دهند و به ITO_AUTH_MODE=legacy نیازی نیست. فرمان ecc ito logout اعتبارنامه دستگاه فعلی را باطل می‌کند و اگر ابطال از راه دور تأیید نشود، نسخه محلی را نگه می‌دارد. توکن‌های دستگاه به‌صورت پیش‌فرض از macOS Keychain استفاده می‌کنند؛ fallback صریح مبتنی بر فایل باید مجوزهای محدود به مالک را برای پوشه و فایل حفظ کند. ECC این کلاینت دارای اعتبارنامه را از طریق PATH کشف نمی‌کند. برای قرارداد کامل اختیار RFQ و راه‌اندازی MCP، مهارت [ito-compute](skills/ito-compute/SKILL.md) را ببینید.
+
+فرمان find یک RFQ زنده و احرازشده ارسال می‌کند؛ ظرفیت را رزرو نمی‌کند. evals به هر دو مقدار ITO_ENABLE_SIXTYTWO_LIVE=1 و --live-sixtytwo، نصب جداگانه sixtytwo-cli==0.3.33، فهرست صریح nodeها و یک پوشه پیکربندی مطلق و موجود نیاز دارد. این فرمان نمی‌تواند منابع را اجاره کند، راه‌اندازی کند، بازیابی یا تعمیر کند یا بخرد. ECC هیچ مسیر quote lock، خرید، workload یا inference ارائه نمی‌کند و هرگز نتیجه محلی را جایگزین کلاینت مفقود یا فراخوانی زنده ناموفق نمی‌کند.
+
+## تازه‌های پروژه
+
+نسخه فعلی: **2.2.3** (۲۰۲۶-۱۰-۰۱). نکات برجسته خط نسخه 2.2:
+
+- راه‌اندازی راهنمایی‌شده و مبتنی بر manifest در Claude Code، Codex و Kimi Code، همراه با مالکیت وضعیت نصب، doctor، repair و uninstall.
+- نصب بومی Antigravity، یک آداپتور سبک Pi و دروازه انتشار artifact بسته‌بندی‌شده که روی Linux، macOS و Windows آزموده شده است.
+- بازبینی مرورگری Plan Canvas، مخزن حافظه یکپارچه (ecc memory) و خانواده مهارت‌های محاسبات Itô.
+
+تاریخچه کامل: [CHANGELOG.md](CHANGELOG.md). یادداشت‌ها و شواهد هر انتشار در [docs/releases/](docs/releases/) قرار دارند.
+
+### نسخه 2.0.0: سیستم‌عامل محیط عامل‌ها (ژوئن ۲۰۲۶)
+
+تثبیت خط نسخه 2.0: زیرساخت control-pane، سرویس چرخه عمر worktree، خانواده هماهنگ‌کننده orch-* و جامعه Discord. یادداشت‌ها: [docs/releases/2.0.0/release-notes.md](docs/releases/2.0.0/release-notes.md).
+
+## محتویات مخزن
+
+~~~text
+ECC/
+|-- agents/           # ۷۲ عامل تخصصی برای واگذاری کار
+|-- skills/           # ۳۲۸ گردش‌کار قابل استفاده مجدد که هنگام نیاز بارگذاری می‌شوند
+|-- commands/         # ۹۹ شِم فرمان slash نگهداری‌شده
+|-- rules/            # استانداردهای عمومی و زبانی با فعال‌سازی اختیاری
+|-- hooks/            # خودکارسازی زمان اجرا و اعمال قواعد
+|-- scripts/          # نصب، تعمیر، همگام‌سازی، هماهنگ‌سازی و بررسی‌ها
+|-- .claude-plugin/   # manifest مربوط به marketplace در Claude Code
+|-- .codex/           # پیکربندی مرجع Codex و نقش‌های عامل
+|-- .opencode/        # افزونه، فرمان‌ها و دستورالعمل‌های OpenCode
+|-- .cursor/          # قواعد Cursor و آداپتور hook
+|-- docs/             # راهنماهای عمومی راه‌اندازی، معماری و عملیات
+~~~
+
+ریشه مخزن مرجع اصلی است. آداپتورهای پلتفرم همین گردش‌کارها را بسته‌بندی یا نگاشت می‌کنند، به‌جای آنکه نسخه‌های جداگانه‌ای از آن‌ها نگهداری کنند.
+
+<details>
+<summary><strong>کاتالوگ اجزا همراه با توضیح</strong></summary>
+
+~~~
+ECC/
+|-- .claude-plugin/   # manifestهای افزونه و marketplace
+|   |-- plugin.json         # فراداده افزونه و مسیر اجزا
+|   |-- marketplace.json    # کاتالوگ marketplace برای /plugin marketplace add
+|
+|-- agents/           # ۷۲ عامل تخصصی برای واگذاری کار
+|   |-- planner.md           # برنامه‌ریزی پیاده‌سازی قابلیت
+|   |-- architect.md         # تصمیم‌های طراحی سیستم
+|   |-- tdd-guide.md         # توسعه مبتنی بر آزمون
+|   |-- code-reviewer.md     # بازبینی کیفیت و امنیت
+|   |-- security-reviewer.md # تحلیل آسیب‌پذیری
+|   |-- build-error-resolver.md
+|   |-- e2e-runner.md        # آزمون end-to-end با Playwright
+|   |-- refactor-cleaner.md  # پاک‌سازی کد مرده
+|   |-- doc-updater.md       # همگام‌سازی مستندات
+|   |-- docs-lookup.md       # جست‌وجوی مستندات و API
+~~~
