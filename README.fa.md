@@ -1423,3 +1423,184 @@ Hookهای ماندگاری حافظه (خلاصه نشست‌ها، مهارت�
 # فقط مرز Cursor (Claude Code از ~/.claude پیش‌فرض استفاده می‌کند)
 export ECC_AGENT_DATA_HOME="$HOME/.cursor/ecc"
 ~~~
+
+
+مسیرهای حل‌شده در آن ریشه شامل موارد زیر هستند:
+
+- $ECC_AGENT_DATA_HOME/session-data/: خلاصه نشست‌ها
+- $ECC_AGENT_DATA_HOME/skills/learned/: مهارت‌های آموخته‌شده از evaluate-session
+- $ECC_AGENT_DATA_HOME/session-aliases.json: نام‌های مستعار نشست
+- $ECC_AGENT_DATA_HOME/metrics/: معیارهای هزینه و فعالیت
+
+[affaan-m/ECC#2065](https://github.com/affaan-m/ECC/issues/2065) را ببینید.
+</details>
+
+<details>
+<summary><strong>نقشه قابلیت‌های چندابزاری و یادداشت‌های هر محیط عامل</strong></summary>
+
+### نقشه قابلیت‌های چندابزاری
+
+| قابلیت | Claude Code | Codex | Cursor | OpenCode | GitHub Copilot |
+|---|---|---|---|---|---|
+| دستورالعمل‌ها | بومی | AGENTS.md بومی | قواعد پروژه | دستورالعمل‌های افزونه | فایل دستورالعمل بومی |
+| مهارت‌ها | مجموعه نصب‌شده بومی | مجموعه افزونه بومی | وابسته به نسخه/مجموعه پروژه | زیرمجموعه ساخته‌شده | کشف بومی از .github/skills/، .agents/skills/، .claude/skills/ در Copilot CLI |
+| عامل‌ها/واگذاری | عامل‌های بومی | نقش‌های چندعاملی Codex؛ فایل‌های عامل Claude به‌عنوان نقش نصب نمی‌شوند | عامل‌های پروژه وابسته به نسخه | عامل‌های افزونه | عامل‌های سفارشی Copilot CLI از .github/agents/ و --agent |
+| Hookهای ECC | hookهای بومی افزونه | زیرمجموعه بومی بازبینی‌شده با اعتماد صریح | آداپتور hook در Cursor؛ تفاوت مسیر نصب همچنان وجود دارد | رویدادهای افزونه | منتقل نشده؛ Copilot CLI سیستم hook افزونه خودش را دارد |
+| پیکربندی MCP | در دسترس، فعال‌سازی صریح | manifest افزونه بومی؛ همگام‌سازی قدیمی می‌تواند TOML را ادغام کند | پیکربندی صریح پروژه/کاربر | پیکربندی ارائه‌دهنده/افزونه | توسط ECC ارائه نمی‌شود |
+| برابری با Claude Code | مرجع اصلی | جزئی | جزئی | جزئی | جزئی |
+
+**تصمیم‌های کلیدی معماری:**
+- فایل AGENTS.md در ریشه، فایل عمومی میان‌ابزاری است (Claude Code، Cursor، Codex و OpenCode آن را می‌خوانند؛ GitHub Copilot به‌جای آن از .github/copilot-instructions.md استفاده می‌کند).
+- **الگوی آداپتور DRY** به Cursor اجازه می‌دهد اسکریپت‌های hook مربوط به Claude Code را بدون تکثیر دوباره استفاده کند.
+- **قالب مهارت‌ها** (فایل SKILL.md همراه با YAML frontmatter) در Claude Code، Codex، OpenCode و GitHub Copilot CLI کار می‌کند.
+- مجموعه محدودتر hookهای بومی Codex با AGENTS.md، بازنویسی‌های اختیاری model_instructions_file و مجوزهای sandbox تکمیل می‌شود.
+
+<details>
+<summary><strong>جزئیات پشتیبانی Cursor IDE</strong></summary>
+
+ECC از Cursor IDE با hookها، قواعد، عامل‌ها، مهارت‌ها، فرمان‌ها و پیکربندی‌های MCP سازگارشده با ساختار پروژه Cursor پشتیبانی می‌کند.
+
+~~~bash
+# macOS/Linux
+./install.sh --target cursor typescript
+./install.sh --target cursor python golang swift php
+~~~
+
+~~~powershell
+# Windows PowerShell
+.\install.ps1 --target cursor typescript
+.\install.ps1 --target cursor python golang swift php
+~~~
+
+#### موارد ارائه‌شده برای Cursor
+
+| مؤلفه | تعداد | جزئیات |
+|-----------|-------|---------|
+| رویدادهای Hook | ۱۵ | sessionStart، beforeShellExecution، afterFileEdit، beforeMCPExecution، beforeSubmitPrompt و ۱۰ مورد دیگر |
+| نقاط ورود Hook | ۱۵ | dispatcherهای رویداد Node.js سبک که از طریق آداپتور مشترک، کار را به scripts/hooks/ واگذار می‌کنند |
+| قواعد | ۳۴ | ۹ قاعده عمومی (alwaysApply) + ۲۵ قاعده ویژه زبان (TypeScript، Python، Go، Swift، PHP) |
+| عامل‌ها | ۴۸ | فایل‌های .cursor/agents/ecc-*.md هنگام نصب؛ پیشوند برای جلوگیری از تداخل با عامل‌های کاربر یا marketplace |
+| مهارت‌ها | مشترک + بسته‌بندی‌شده | .cursor/skills/ برای موارد افزوده‌شده ترجمه‌شده |
+| فرمان‌ها | مشترک | .cursor/commands/ در صورت نصب |
+| پیکربندی MCP | مشترک | .cursor/mcp.json در صورت نصب |
+
+#### نکات بارگذاری Cursor
+
+ECC فایل AGENTS.md ریشه را در .cursor/ نصب نمی‌کند. Cursor فایل‌های AGENTS.md تو‌در‌تو را به‌عنوان زمینه پوشه تلقی می‌کند؛ بنابراین کپی‌کردن هویت مخزن ECC در پروژه میزبان، آن پروژه را آلوده می‌کند.
+
+رفتار بارگذاری بومی Cursor ممکن است با نسخه‌های مختلف آن تغییر کند. ECC عامل‌ها را با نام .cursor/agents/ecc-*.md نصب می‌کند؛ اگر نسخه Cursor شما عامل‌های پروژه را نمایش ندهد، این فایل‌ها همچنان به‌عنوان تعریف‌های مرجع صریح قابل استفاده‌اند، نه زمینه پنهان و سراسری prompt.
+
+#### جداسازی حافظه و داده (Cursor + Claude Code)
+
+Hookهای حافظه ECC از همان scripts/hooks/*.js مربوط به Claude Code دوباره استفاده می‌کنند. در Cursor، ECC تلاش می‌کند حافظه را به‌صورت خودکار **خارج از ~/.claude نگه دارد**:
+
+۱. **Hook مربوط به sessionStart در Cursor** (که با --target cursor در .cursor/hooks.json نصب می‌شود) متغیر ECC_AGENT_DATA_HOME را برای کل نشست composer تزریق می‌کند.
+۲. **پیش‌فرض محیط اجرای Hook:** وقتی CURSOR_VERSION یا CURSOR_PROJECT_DIR موجود باشد، اگر متغیر محیطی تنظیم نشده باشد، hookها به‌طور پیش‌فرض از ~/.cursor/ecc استفاده می‌کنند.
+۳. **پیکربندی پروژه:** فایل .cursor/ecc-agent-data.json مسیر را مستند و بازنویسی می‌کند (agentDataHome).
+۴. **قاعده همیشه فعال:** فایل .cursor/rules/ecc-agent-data-home.mdc به عامل یادآوری می‌کند حافظه کجا قرار دارد.
+
+همچنان می‌توانید صریحاً بازنویسی کنید:
+
+~~~bash
+export ECC_AGENT_DATA_HOME="$HOME/.cursor/ecc"
+~~~
+
+برای **اشتراک‌گذاری عمدی** حافظه با Claude Code، ECC_AGENT_DATA_HOME=~/.claude را در shell یا در .cursor/ecc-agent-data.json تنظیم کنید.
+
+غریزه‌های continuous learning v2 در مسیر جداگانه CLV2_HOMUNCULUS_DIR (پیش‌فرض ~/.local/share/ecc-homunculus) باقی می‌مانند.
+
+#### معماری Hook (الگوی آداپتور DRY)
+
+Cursor نسبت به Claude Code **رویدادهای hook بیشتری دارد** (۲۰ در برابر ۸). ماژول .cursor/hooks/adapter.js، JSON ورودی استاندارد Cursor را به قالب Claude Code تبدیل می‌کند و اجازه می‌دهد scripts/hooks/*.js موجود بدون تکثیر دوباره استفاده شوند. هر رویداد Cursor با یک dispatcher در سطح رویداد ثبت می‌شود تا بررسی‌های فعال به ترتیب قطعی اجرا شوند و با نسخه‌های Cursor که فقط نخستین ورودی منطبق را اجرا می‌کنند سازگار بمانند. آداپتور، محیط اجرای مشترک را هم از checkout مربوط به ECC و هم از درخت .cursor/scripts/ پروژه نصب‌شده حل می‌کند.
+
+~~~
+Cursor stdin JSON -> adapter.js -> transforms -> scripts/hooks/*.js
+                                                (shared with Claude Code)
+~~~
+
+Hookهای کلیدی:
+- **beforeShellExecution:** دورزدن hookهای Git و سرورهای توسعه خارج از tmux را مسدود می‌کند (خروجی ۲)، سپس یادآوری‌های shell کنترل‌شده با پروفایل را اضافه می‌کند.
+- **afterFileEdit / stop:** فایل‌های JS/TS ویرایش‌شده را جمع می‌کند و هنگام Stop یک دسته قالب‌بندی/typecheck کنترل‌شده با پروفایل اجرا می‌کند؛ ممیزی console.log نیز همراه آن انجام می‌شود.
+- **beforeSubmitPrompt:** اسرار (الگوهای sk-، ghp_ و AKIA) را در promptها شناسایی می‌کند.
+- **beforeTabFileRead:** خواندن فایل‌های .env، .key و .pem توسط Tab را مسدود می‌کند (خروجی ۲).
+- **beforeMCPExecution / afterMCPExecution:** ثبت گزارش ممیزی MCP.
+
+#### قالب قواعد
+
+قواعد Cursor از YAML frontmatter با فیلدهای description، globs و alwaysApply استفاده می‌کنند:
+
+~~~yaml
+---
+description: "TypeScript coding style extending common rules"
+globs: ["**/*.ts", "**/*.tsx", "**/*.js", "**/*.jsx"]
+alwaysApply: false
+---
+~~~
+</details>
+
+<details>
+<summary><strong>جزئیات پشتیبانی برنامه macOS و CLI در Codex</strong></summary>
+
+ECC یک افزونه بومی marketplace پشتیبانی‌شده Codex و پیکربندی محلی مخزن را برای برنامه macOS و CLI ارائه می‌کند. افزونه بومی، مهارت‌های مشترک، پیکربندی MCP و زیرمجموعه hookهای بازبینی‌شده را در خود دارد؛ Codex اعتماد به hookها را تحت کنترل صریح کاربر نگه می‌دارد. مسیر همگام‌سازی قدیمی فقط برای سازگاری باقی مانده است. برای راهنمای ناوبری مخزن، مالکیت سطح‌ها و بسته‌بندی تفاوت‌های PR، از [docs/CODEX-NAVIGATION-GUIDE.md](docs/CODEX-NAVIGATION-GUIDE.md) شروع کنید.
+
+~~~bash
+# نصب فعلی پیشنهادی: افزونه بومی ECC را از marketplace مخزن اضافه کنید
+codex plugin marketplace add affaan-m/ECC
+codex plugin add ecc@ecc
+codex plugin list --json
+
+# یا Codex CLI را در مخزن اجرا کنید: AGENTS.md و .codex/ خودکار شناسایی می‌شوند
+codex
+~~~
+
+سازگاری پیکربندی کپی‌شده قدیمی همچنان در صورت نیاز عمدی در دسترس است:
+
+~~~bash
+# همگام‌سازی مدیریت‌شده فقط برای سازگاری در ~/.codex
+npm install && bash scripts/sync-ecc-to-codex.sh
+
+# یا فقط پیکربندی مرجع را دستی کپی کنید
+cp .codex/config.toml ~/.codex/config.toml
+~~~
+
+همگام‌سازی عادی MCP تنظیمات سرور موجود را حفظ می‌کند و وقتی با توصیه ECC تفاوت داشته باشند هشدار می‌دهد. بنابراین ورودی موجود chrome-devtools-mcp@latest بدون تغییر باقی می‌ماند؛ صرفاً به‌روزرسانی مخزن باعث نمی‌شود نسخه پیشنهادی chrome-devtools-mcp@1.10.1 اعمال شود. کاربران همگام‌سازی قدیمی می‌توانند تازه‌سازی را از checkout به‌روزشده ECC پیش‌نمایش و صریحاً اعمال کنند:
+
+~~~bash
+bash scripts/sync-ecc-to-codex.sh --dry-run --update-mcp
+bash scripts/sync-ecc-to-codex.sh --update-mcp
+~~~
+
+پیش از اعمال، پیش‌نمایش را بررسی کنید: گزینه --update-mcp کل بخش سرور chrome-devtools پیشنهادی، از جمله آرگومان‌های سفارشی فرمان و تنظیمات تو‌در‌تو را جایگزین می‌کند. سرورهای نامرتبط مدیریت‌شده توسط کاربر در جای خود باقی می‌مانند. پیش‌فرض‌های بازنشسته مانند Context7 با این پرچم تازه‌سازی یا مهاجرت نمی‌شوند.
+
+برنامه macOS در Codex:
+- این مخزن را به‌عنوان workspace باز کنید.
+- فایل AGENTS.md در ریشه به‌صورت خودکار شناسایی می‌شود.
+- فایل‌های .codex/config.toml و .codex/agents/*.toml بهتر است در سطح پروژه باقی بمانند.
+- فایل مرجع .codex/config.toml عمداً model یا model_provider را ثابت نمی‌کند؛ بنابراین Codex از پیش‌فرض فعلی خودش استفاده می‌کند، مگر اینکه آن را بازنویسی کنید.
+- اختیاری: برای پیش‌فرض‌های سراسری، .codex/config.toml را در ~/.codex/config.toml کپی کنید؛ فایل‌های نقش چندعاملی را در سطح پروژه نگه دارید، مگر اینکه پوشه .codex/agents/ را نیز کپی کنید.
+
+#### موارد موجود در مخزن و لایه پیکربندی قدیمی
+
+| مؤلفه | تعداد | جزئیات |
+|-----------|-------|---------|
+| پیکربندی | ۱ | .codex/config.toml: تأییدهای سطح بالا/sandbox/web_search، سرورهای MCP، اعلان‌ها و پروفایل‌ها |
+| AGENTS.md | ۲ | ریشه (عمومی) + .codex/AGENTS.md (مکمل ویژه Codex) |
+| مهارت‌ها | ۳۲ | .agents/skills/: فایل SKILL.md + agents/openai.yaml برای هر مهارت |
+| سرورهای MCP | ۶ ورودی مرجع قدیمی | GitHub، Context7، Exa، Memory، Playwright و Sequential Thinking. همگام‌سازی مدیریت‌شده فعلی chrome-devtools را پیشنهاد می‌کند؛ دستورالعمل تازه‌سازی صریح بالا را ببینید. |
+| پروفایل‌ها | ۲ | strict (sandbox فقط‌خواندنی) و yolo (تأیید خودکار کامل) |
+| نقش‌های عامل | ۳ | .codex/agents/: explorer، reviewer و docs-researcher |
+
+مهارت‌های .agents/skills/ به‌صورت خودکار توسط Codex بارگذاری می‌شوند. مهارت‌های canonical متعلق به Anthropic مانند claude-api، frontend-design و skill-creator عمداً در اینجا دوباره بسته‌بندی نشده‌اند. اگر نسخه‌های رسمی را می‌خواهید، آن‌ها را از [anthropics/skills](https://github.com/anthropics/skills) نصب کنید.
+
+#### محدودیت کلیدی
+
+Codex **برابری اجرای hook مشابه Claude را ارائه نمی‌کند**. افزونه بومی ECC شامل زیرمجموعه‌ای بازبینی‌شده از hookهاست که به اعتماد صریح در /hooks نیاز دارد؛ AGENTS.md، بازنویسی‌های اختیاری model_instructions_file و تنظیمات sandbox/approval لایه‌های باقی‌مانده دستورالعمل و سیاست را فراهم می‌کنند.
+
+#### پشتیبانی چندعاملی
+
+نسخه‌های فعلی Codex از گردش‌کارهای چندعاملی پایدار پشتیبانی می‌کنند.
+
+- features.multi_agent = true را در .codex/config.toml فعال کنید.
+- نقش‌ها را زیر [agents.<name>] تعریف کنید.
+- هر نقش را به فایلی در .codex/agents/ متصل کنید.
+- در CLI از /agent برای بررسی یا هدایت عامل‌های فرزند استفاده کنید.
