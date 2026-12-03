@@ -1,3 +1,5 @@
+[English](README.md)
+
 <p align="center">
   <img src="assets/hero.png" alt="ECC - سیستم‌عامل هماهنگ‌سازی محیط عامل‌های کدنویسی" width="100%" />
 </p>
