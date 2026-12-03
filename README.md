@@ -20,6 +20,7 @@
 <p align="center">
   <strong>Language:</strong>
   <a href="README.md">English</a> |
+  <a href="README.fa.md">فارسی</a> |
   <a href="docs/ar/README.md">العربية</a> |
   <a href="docs/pt-BR/README.md">Português (Brasil)</a> |
   <a href="README.zh-CN.md">简体中文</a> |
