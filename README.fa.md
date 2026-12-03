@@ -1604,3 +1604,164 @@ Codex **برابری اجرای hook مشابه Claude را ارائه نمی‌
 - نقش‌ها را زیر [agents.<name>] تعریف کنید.
 - هر نقش را به فایلی در .codex/agents/ متصل کنید.
 - در CLI از /agent برای بررسی یا هدایت عامل‌های فرزند استفاده کنید.
+
+
+ECC سه پیکربندی نمونه نقش ارائه می‌کند:
+
+| نقش | کاربرد |
+|------|---------|
+| explorer | گردآوری شواهد فقط‌خواندنی از پایگاه کد پیش از ویرایش |
+| reviewer | بازبینی صحت، امنیت و آزمون‌های ازدست‌رفته |
+| docs_researcher | راستی‌آزمایی مستندات و API پیش از انتشار یا تغییر مستندات |
+
+</details>
+
+<details>
+<summary><strong>پشتیبانی Zed</strong></summary>
+
+ECC از طریق یک آداپتور محافظه‌کارانه .zed برای تنظیمات محلی پروژه، قواعد تخت‌شده، عامل‌ها، فرمان‌ها و مهارت‌ها از Zed پشتیبانی می‌کند.
+
+~~~bash
+./install.sh --profile minimal --target zed
+~~~
+
+~~~powershell
+.\install.ps1 --profile minimal --target zed
+~~~
+
+آداپتور فایل‌های مدیریت‌شده ECC را زیر .zed/ می‌نویسد و اعتبارنامه‌های BYOK/OpenRouter را خارج از مخزن نگه می‌دارد. حساب یا کلیدهای API مربوط به Zed را از طریق رابط تنظیمات خود Zed یا تنظیمات محلی کاربر پیکربندی کنید.
+</details>
+
+<details>
+<summary><strong>جزئیات پشتیبانی OpenCode</strong></summary>
+
+ECC یک یکپارچه‌سازی افزونه بتا برای OpenCode ارائه می‌کند که شامل دستورالعمل‌ها، زیرمجموعه‌ای از کاتالوگ، فرمان‌ها، ابزارهای سفارشی و رویدادهای hook است. این یکپارچه‌سازی برابری قابلیت با Claude Code ندارد. پیکربندی مرجع، انتخاب مدل کاربر در OpenCode را به ارث می‌برد و مدل ویژه یک ارائه‌دهنده را ثابت نمی‌کند.
+
+~~~bash
+# نصب بازبینی‌شده OpenCode خود را در ریشه مخزن اجرا کنید
+opencode
+~~~
+
+برای نصب، از [دستورالعمل‌های رسمی OpenCode](https://opencode.ai/docs/) استفاده کنید، یک نسخه دقیق انتخاب و پیش از اجرا آن را بررسی کنید. بسته npm بالادستی opencode-ai است، نه opencode. ECC نسخه‌ای از محیط اجرای OpenCode را که ممیزی شده باشد تأیید نمی‌کند.
+
+پیکربندی به‌صورت خودکار از .opencode/opencode.json شناسایی می‌شود.
+
+#### پشتیبانی Hook از طریق افزونه‌ها
+
+سیستم افزونه OpenCode بیش از ۲۰ نوع رویداد دارد:
+
+| Hook در Claude Code | رویداد افزونه OpenCode |
+|-----------------|----------------------|
+| PreToolUse | tool.execute.before |
+| PostToolUse | tool.execute.after |
+| Stop | session.idle |
+| SessionStart | session.created |
+| SessionEnd | session.deleted |
+
+**رویدادهای اضافی OpenCode:** file.edited، file.watcher.updated، message.updated، lsp.client.diagnostics، tui.toast.show و موارد دیگر.
+
+#### نصب افزونه
+
+**گزینه ۱: استفاده مستقیم**
+~~~bash
+cd ECC
+opencode
+~~~
+
+**گزینه ۲: نصب به‌عنوان بسته npm**
+~~~bash
+npm install ecc-universal@2.2.3
+~~~
+
+سپس به opencode.json اضافه کنید:
+
+~~~json
+{
+  "plugin": ["ecc-universal"]
+}
+~~~
+
+این ورودی افزونه npm، ماژول افزونه منتشرشده ECC (hookها/رویدادها و ابزارهای افزونه) را فعال می‌کند. اما کاتالوگ کامل فرمان/عامل/دستورالعمل ECC را به‌صورت خودکار به پیکربندی پروژه اضافه نمی‌کند.
+
+برای راه‌اندازی کامل ECC در OpenCode، یکی از این دو کار را انجام دهید:
+- OpenCode را درون همین مخزن اجرا کنید؛ یا
+- دارایی‌های پیکربندی .opencode/ همراه مخزن را به پروژه خود کپی کنید و ورودی‌های instructions، agent و command را در opencode.json متصل کنید.
+
+#### مستندات
+
+- **راهنمای مهاجرت:** .opencode/MIGRATION.md
+- **README افزونه OpenCode:** .opencode/README.md
+- **قواعد یکپارچه‌شده:** .opencode/instructions/INSTRUCTIONS.md
+- **مستندات LLM:** llms.txt (مستندات کامل OpenCode برای LLMها)
+</details>
+
+<details>
+<summary><strong>جزئیات پشتیبانی GitHub Copilot</strong></summary>
+
+ECC از **GitHub Copilot** در دو سطح پشتیبانی می‌کند: Copilot Chat در VS Code از طریق سیستم بومی فایل‌های دستورالعمل و prompt، و **GitHub Copilot CLI** که مهارت‌های مشترک موجود در این مخزن را کشف می‌کند. مقصد نصب اختیاری copilot، مهارت‌های canonical و عامل‌های آداپته‌شده را در پوشه‌های بومی پروژه در CLI قرار می‌دهد.
+
+#### موارد ارائه‌شده برای GitHub Copilot
+
+| مؤلفه | فایل | کاربرد |
+|-----------|------|---------|
+| دستورالعمل‌های اصلی | .github/copilot-instructions.md | قواعد همیشه‌بارگذاری‌شده: سبک کدنویسی، امنیت، آزمون و گردش‌کار Git |
+| تنظیمات VS Code | .vscode/settings.json | فایل‌های دستورالعمل برای هر وظیفه: تولید کد، تولید آزمون و پیام commit |
+| prompt برنامه‌ریزی | .github/prompts/plan.prompt.md | برنامه‌ریزی پیاده‌سازی مرحله‌ای |
+| prompt TDD | .github/prompts/tdd.prompt.md | چرخه Red-Green-Improve |
+| prompt بازبینی امنیت | .github/prompts/security-review.prompt.md | تحلیل عمیق امنیت بر اساس OWASP |
+| prompt تعمیر ساخت | .github/prompts/build-fix.prompt.md | رفع نظام‌مند خطاهای ساخت و CI |
+| prompt بازآرایی | .github/prompts/refactor.prompt.md | پاک‌سازی کد مرده و ساده‌سازی |
+
+فایل‌ها از قبل در جای خود قرار دارند: هر مخزنی را که این پروژه را دربر دارد باز کنید تا GitHub Copilot Chat به‌صورت خودکار .github/copilot-instructions.md را دریافت کند. فایل ثبت‌شده .vscode/settings.json گزینه chat.promptFiles را فعال می‌کند تا VS Code بتواند promptهای قابل استفاده مجدد را از .github/prompts/ بارگذاری کند.
+
+برای استفاده از promptهای گردش‌کار در Copilot Chat:
+۱. پنل Copilot Chat را در VS Code باز کنید.
+۲. روی نماد **گیره کاغذ / پیوست** کلیک کنید و **Prompt...** را انتخاب کنید، یا / را تایپ کرده و یک prompt برگزینید.
+۳. prompt موردنظر (برای نمونه plan، tdd یا security-review) را انتخاب کنید.
+
+#### Copilot CLI: مهارت‌ها و عامل‌ها
+
+GitHub Copilot CLI مهارت‌های SKILL.md را از .github/skills/، .agents/skills/، .claude/skills/، ~/.copilot/skills/ و ~/.agents/skills/ و عامل‌های سفارشی را از .github/agents/ کشف می‌کند. قالب مهارت و frontmatter مربوط به آن با Copilot سازگار است. مقصد مدیریت‌شده copilot، frontmatter عامل‌ها را با نگه‌داشتن name و description آداپته می‌کند و کلیدهای model و tool ویژه Claude را حذف می‌کند. کپی دستی خام عامل‌ها ممکن است فراداده پشتیبانی‌نشده را حفظ کند.
+
+از آنجا که ECC زیرمجموعه‌ای از مهارت‌ها را در .agents/skills/ همراه دارد، یک Clone ساده از این مخزن بدون هیچ پیکربندی‌ای توسط Copilot CLI شناسایی می‌شود:
+
+~~~bash
+git clone https://github.com/affaan-m/ECC.git && cd ECC
+copilot skill list
+# موجودی به checkout و نسخه CLI بستگی دارد.
+~~~
+
+در checkout مشارکت‌کننده در سپتامبر ۲۰۲۶، Copilot CLI نسخه 1.0.83 همه ۴۲ مورد را در بخش Project skills با source برابر project و enabled برابر true گزارش کرد. سه مورد از .claude/commands/ فایل‌های فرمان Claude هستند که Copilot آن‌ها را به‌عنوان مهارت نمایش می‌دهد؛ مسیر گزارش‌شده آن‌ها به پوشه .claude/commands اشاره می‌کند، نه زیرپوشه مستقل هر مهارت.
+
+برای بررسی با یک CLI توزیع‌شده از طریق npm به‌صورت موقت، نسخه ثابت را روی یک Clone دورریختنی اجرا کنید:
+
+~~~bash
+git clone --depth 1 https://github.com/affaan-m/ECC.git && cd ECC
+npx -y @github/copilot@1.0.82 skill list --json | jq '[.[] | select(.source=="project")] | length'
+# موجودی فعلی را بشمارید و تعداد ثابت را فرض نکنید.
+~~~
+
+تقسیم ۳۹ + ۳ آن checkout هم توسط نسخه 1.0.82 از npm و هم نسخه 1.0.83 نصب‌شده محلی گزارش شد؛ بنابراین این رفتار مختص یک build یا روش نصب نیست.
+
+برای نمایش کل کاتالوگ، skills/ را در محلی قرار دهید که Copilot CLI جست‌وجو می‌کند:
+
+~~~bash
+mkdir -p .github/skills
+cp -r skills/. .github/skills/
+copilot skill list --json > copilot-skills.json
+jq '[.[] | select(.path | contains(".github/skills"))] | length' copilot-skills.json
+# با کاتالوگ canonical مهارت‌های فعلی مقایسه کنید.
+~~~
+
+به‌جای source، مسیر را فیلتر کنید: CLI می‌تواند مهارت‌ها را از محل‌های دیگر پروژه نیز کشف کند و ورودی‌هایی با نام مهارت یکسان را deduplicate می‌کند. تعدادها به checkout و نسخه CLI بستگی دارند. هدایت خروجی فایل همچنین از مشکل خروجی JSON بزرگ و ناقص که با Copilot CLI نسخه 1.0.82 روی macOS مشاهده شده بود جلوگیری می‌کند.
+
+Copilot یک مهارت را با مقدار name در frontmatter فایل SKILL.md ثبت می‌کند، نه نام پوشه آن؛ بنابراین پوشه‌های کاتالوگ که نامشان با frontmatter فرق دارد (برای نمونه scientific-db-pubmed-database که name: pubmed-database را تعریف می‌کند) همچنان بارگذاری می‌شوند؛ فقط زیر نام frontmatter فهرست می‌شوند.
+
+عامل‌ها نیز به همین شکل کار می‌کنند:
+
+~~~bash
+./install.sh --profile full --target copilot
+copilot --agent architect -p "Review this module's boundaries"
+~~~
+
+مشارکت‌کننده کشف بومی را با Copilot CLI نسخه 1.0.83 تأیید کرده است. فایل‌های عامل کپی‌شده دستی که نام مدل Claude (model: opus یا model: sonnet) را اعلام می‌کنند هشدار می‌دهند و به مدل پیش‌فرض نشست بازمی‌گردند؛ بنابراین اگر می‌خواهید مدلی را ثابت کنید، model: را حذف یا نگاشت کنید.
