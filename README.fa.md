@@ -530,3 +530,180 @@ cp -r skills/search-first ~/.claude/skills/
 mkdir -p ~/.claude/commands
 cp commands/*.md ~/.claude/commands/
 ~~~
+
+
+شِم‌های بازنشسته در پوشه legacy-command-shims/ قرار دارند. فقط در صورتی فایل‌های جداگانه را از آنجا کپی کنید که هنوز به نام‌های قدیمی مانند /tdd نیاز دارید.
+</details>
+
+<details>
+<summary><strong>قواعد محلی پروژه به‌جای قواعد سراسری</strong></summary>
+
+وقتی می‌خواهید استانداردهای ECC فقط روی یک مخزن اعمال شوند، نه همه نشست‌های Claude Code، از قواعد محلی پروژه استفاده کنید:
+
+~~~bash
+cd your-project
+mkdir -p .claude/rules/ecc
+cp -R /path/to/ECC/rules/common .claude/rules/ecc/
+cp -R /path/to/ECC/rules/typescript .claude/rules/ecc/
+~~~
+
+قواعد همیشه در زمینه بارگذاری می‌شوند؛ بنابراین با common و یک بسته مربوط به پشته فناوری‌ای که واقعاً استفاده می‌کنید شروع کنید. هنگام کپی دستی قواعد، کل پوشه زبان را کپی کنید (برای نمونه rules/common یا rules/golang)، نه فقط فایل‌های درون آن را؛ در این صورت ارجاع‌های نسبی درست کار می‌کنند و نام فایل‌ها با هم تداخل پیدا نمی‌کنند.
+</details>
+
+<details>
+<summary><strong>نصب کاملاً دستی Claude</strong></summary>
+
+فقط زمانی از این روش استفاده کنید که عمداً مسیر افزونه را کنار می‌گذارید:
+
+~~~bash
+git clone https://github.com/affaan-m/ECC.git
+cd ECC
+./install.sh --profile full --enable-hooks
+~~~
+
+در Windows:
+
+~~~powershell
+git clone https://github.com/affaan-m/ECC.git
+cd ECC
+.\install.ps1 --profile full --enable-hooks
+~~~
+
+این نمونه‌ها محیط اجرای خودکار hook را فعال می‌کنند. برای نصب بدون hook، --enable-hooks را با --no-hooks جایگزین کنید.
+
+اگر این مسیر را انتخاب کردید، همین‌جا متوقف شوید. فرمان /plugin install را نیز اجرا نکنید.
+
+برای نصب دستی گزینشی، Claude مهارت‌ها را به‌عنوان فرزندان مستقیم ~/.claude/skills/ کشف می‌کند؛ آن‌ها را در ~/.claude/skills/ecc/ تو‌در‌تو قرار ندهید.
+
+#### نصب hookها
+
+فایل خام hooks/hooks.json مخزن را در ~/.claude/settings.json یا ~/.claude/hooks/hooks.json کپی نکنید. این فایل برای افزونه/مخزن طراحی شده است؛ از نصب‌کننده استفاده کنید تا مسیر فرمان‌های hook به‌درستی بازنویسی شوند:
+
+~~~bash
+bash ./install.sh --target claude --modules hooks-runtime --enable-hooks
+~~~
+
+این فرمان اسکریپت‌های hook را در ~/.claude/ نصب می‌کند و ورودی‌های hook حل‌شده را در ~/.claude/settings.json ثبت می‌کند. تنظیمات و hookهای موجود کاربر حفظ می‌شوند؛ ورودی‌های متعلق به ECC با شناسه پایدار ردیابی می‌شوند تا به‌روزرسانی‌ها idempotent و حذف امن باشند.
+
+اگر ECC را از طریق /plugin install نصب کرده‌اید، hookها را در settings.json کپی نکنید. Claude Code نسخه 2.1 به بعد، hooks/hooks.json افزونه را خودکار بارگذاری می‌کند و تکرار آن‌ها در settings.json باعث اجرای دوباره و تداخل hookهای چندسکویی می‌شود.
+
+در Windows، ریشه پیکربندی Claude برابر با %USERPROFILE%\.claude است؛ محیط اجرای hook را با این فرمان نصب کنید:
+
+~~~powershell
+pwsh -File .\install.ps1 --target claude --modules hooks-runtime --enable-hooks
+~~~
+
+#### پیکربندی MCPها
+
+نصب‌های افزونه Claude عمداً تعریف‌های سرور MCP همراه ECC را به‌صورت خودکار فعال نمی‌کنند. این کار از طولانی‌شدن نام ابزارهای MCP افزونه در gatewayهای شخص ثالث سخت‌گیر جلوگیری می‌کند و در عین حال امکان پیکربندی دستی MCP را حفظ می‌کند.
+
+برای تغییر زنده سرورهای Claude Code از فرمان /mcp یا پیکربندی MCP مدیریت‌شده توسط CLI استفاده کنید؛ Claude Code این انتخاب‌ها را در ~/.claude.json نگه می‌دارد. برای دسترسی MCP در سطح مخزن، تعریف سرورهای موردنظر را از mcp-configs/mcp-servers.json به فایل .mcp.json با محدوده پروژه کپی کنید.
+
+ECC دقیقاً یک اتصال‌دهنده پیش‌فرض (chrome-devtools) ارائه می‌کند؛ بقیه موارد یا مهارتی هستند که یک CLI/REST API را پوشش می‌دهند یا ورودی‌های کاتالوگ اختیاری‌اند. این قاعده و ممیزی ژوئن ۲۰۲۶ که شش پیش‌فرض قبلی را بازنشسته کرد، در [سیاست اتصال‌دهنده MCP](docs/MCP-CONNECTOR-POLICY.md) قرار دارد.
+
+اگر نسخه‌های شخصی خودتان از MCPهای همراه ECC را اجرا می‌کنید، این مقدار را تنظیم کنید:
+
+~~~bash
+export ECC_DISABLED_MCPS="chrome-devtools"
+~~~
+
+جریان‌های نصب مدیریت‌شده ECC و همگام‌سازی Codex این سرورها را رد یا حذف می‌کنند تا دوباره به‌صورت تکراری اضافه نشوند. ECC_DISABLED_MCPS یک فیلتر نصب/همگام‌سازی ECC است، نه یک کلید زنده برای روشن و خاموش‌کردن Claude Code.
+
+**مهم:** جای‌نگهدارهای YOUR_*_HERE را با کلیدهای API واقعی خود جایگزین کنید.
+</details>
+
+<details>
+<summary><strong>فرمان‌های چندمدلی به راه‌اندازی اضافی نیاز دارند</strong></summary>
+
+فرمان‌های multi-* تحت پوشش نصب پایه افزونه/قواعد قرار نمی‌گیرند.
+
+برای استفاده از /multi-plan، /multi-execute، /multi-backend، /multi-frontend و /multi-workflow باید محیط اجرای ccg-workflow را نیز نصب کنید. یک نسخه دقیق را با استفاده از [راهنمای نصب بالادستی CCG](https://github.com/fengshao1227/ccg-workflow#readme) انتخاب و بازبینی کنید، سپس همان محیط نصب‌شده را راه‌اندازی کنید. ECC، CCG را همراه خود ارائه نمی‌کند و سازگاری یا ممیزی نسخه‌ای از CCG را تضمین نمی‌کند؛ این راهنما نسخه نامشخصی از registry را راه‌اندازی نمی‌کند.
+
+این محیط اجرا وابستگی‌های خارجی مورد انتظار این فرمان‌ها را فراهم می‌کند، از جمله:
+
+- ~/.claude/bin/codeagent-wrapper
+- ~/.claude/.ccg/prompts/*
+
+بدون ccg-workflow، این فرمان‌های multi-* درست اجرا نمی‌شوند.
+</details>
+
+<details>
+<summary><strong>بازبینی Astra به Codex CLI نیاز دارد</strong></summary>
+
+فرمان /astra-review کدی را که Claude نوشته است برای بازبینی مستقل بین ارائه‌دهندگان به GPT-6-Astra می‌فرستد. این فرمان Codex CLI نصب‌شده محلی را با ورود ChatGPT شما (codex login) اجرا می‌کند؛ به کلید OpenAI API نیازی نیست و کلیدهای API موجود در محیط شما ارسال نمی‌شوند. اجرای فرمان به‌منزله رضایت شما برای ارسال diff به OpenAI است. راه‌اندازی، محدوده‌ها، کنترل push و عیب‌یابی در [راهنمای Astra Review](docs/ASTRA-REVIEW-GUIDE.md) آمده است.
+</details>
+
+<details>
+<summary><strong>بازنشانی، تعمیر یا حذف نصب</strong></summary>
+
+### بازنشانی / حذف نصب ECC
+
+اگر از بسته عمومی استفاده کرده‌اید، این فرمان‌ها را از همان پوشه پروژه‌ای اجرا کنید که برای نصب استفاده کرده‌اید:
+
+~~~bash
+npx ecc-universal@2.2.3 list-installed
+npx ecc-universal@2.2.3 doctor
+npx ecc-universal@2.2.3 repair
+npx ecc-universal@2.2.3 uninstall --dry-run
+npx ecc-universal@2.2.3 uninstall
+~~~
+
+از یک checkout سورس، پیش از نصب مجدد وضعیت مدیریت‌شده را بررسی کنید:
+
+~~~bash
+node scripts/ecc.js list-installed
+node scripts/ecc.js doctor
+node scripts/ecc.js repair
+node scripts/ecc.js uninstall --dry-run
+~~~
+
+برای حذف مستقیم از checkout سورس:
+
+~~~bash
+node scripts/uninstall.js --dry-run
+node scripts/uninstall.js
+~~~
+
+اگر قصد خروج دارید، فرمان حذف نصب یک [فرم بازخورد اختیاری ۲۰ ثانیه‌ای](https://github.com/affaan-m/ECC/issues/new?template=quick-feedback.yml) نمایش می‌دهد. این یک issue عمومی GitHub است، هرگز مانع حذف نصب نمی‌شود و ECC گزارش‌های عیب‌یابی را بارگذاری نمی‌کند. همچنین می‌توانید در هر زمان ecc feedback را اجرا کنید تا مسیرهای مشکل، بازخورد و درخواست قابلیت را ببینید.
+
+کاربران افزونه باید افزونه را از Claude Code حذف کنند، سپس فقط پوشه‌های قواعدی را که دستی کپی کرده‌اند و دیگر نمی‌خواهند پاک کنند. ECC فقط فایل‌های ثبت‌شده در وضعیت نصب خود را حذف می‌کند. ادعایی درباره مالکیت فایل‌های نامرتبط در پوشه‌های محیط عامل شما ندارد.
+
+اگر چند روش نصب را روی هم قرار داده‌اید، به این ترتیب پاک‌سازی کنید:
+
+۱. نصب افزونه Claude Code را حذف کنید.
+۲. فرمان حذف ECC را از پوشه پروژه‌ای اجرا کنید که وضعیت نصب مدیریت‌شده را در خود دارد.
+۳. هر پوشه قواعد اضافی را که دستی کپی کرده‌اید و دیگر نمی‌خواهید حذف کنید.
+۴. فقط یک‌بار و با یک مسیر نصب مجدد انجام دهید.
+</details>
+
+## شروع استفاده از ECC
+
+با گردش‌کاری که نیاز دارید شروع کنید، نه با کل کاتالوگ.
+
+| کاری که انجام می‌دهید | از اینجا شروع کنید |
+|---|---|
+| ساخت یک قابلیت | /ecc:plan "describe the feature" و سپس tdd-workflow |
+| رفع یک باگ | ابتدا آن را با یک آزمون ناموفق بازتولید کنید، سپس از tdd-workflow استفاده کنید |
+| بازبینی کد جدید | /code-review برای بازبینی از یک زمینه تازه |
+| بررسی یک issue در GitHub | /ecc:issue-review <number> (افزونه) یا /issue-review <number> (نصب دستی) برای تطبیق آن با کد و پیش‌نویس پاسخ |
+| تعمیر فرایند ساخت | /build-fix |
+| پاک‌سازی پایگاه کد | /refactor-clean |
+| بررسی فشار روی زمینه | /context-budget |
+| پایان یک نشست طولانی | /save-session یا /learn-eval |
+| ادامه کار در زمان بعد | /resume-session |
+| ممیزی پیکربندی عامل | /security-scan همراه با اسکنر بازبینی‌شده، یا agentshield scan --path . نصب‌شده |
+
+<details>
+<summary><strong>فرمان‌های افزونه و فرمان‌های نصب دستی</strong></summary>
+
+فرمان‌های افزونه Claude Code از شکل فضای نام‌دار استفاده می‌کنند:
+
+~~~text
+/ecc:plan "Add authentication"
+~~~
+
+نصب‌های دستی ممکن است شکل کوتاه‌تر سازگار را ارائه کنند:
+
+~~~text
+/plan "Add authentication"
+~~~
