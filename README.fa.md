@@ -2107,3 +2107,69 @@ node tests/lib/utils.test.js
 node tests/lib/package-manager.test.js
 node tests/hooks/hooks.test.js
 ~~~
+
+
+## پیشینه
+
+از زمان عرضه آزمایشی Claude Code از آن استفاده کرده‌ام. در سپتامبر ۲۰۲۵ همراه با [@DRodriguezFX](https://x.com/DRodriguezFX) برنده هکاتون Anthropic x Forum Ventures شدم و [zenith.chat](https://zenith.chat) را به‌طور کامل با گردش‌کارهای عامل‌محور ساختم.
+
+این پیکربندی‌ها در چندین برنامه عملیاتی آزموده شده‌اند.
+
+## جامعه و پروژه
+
+<details>
+<summary><strong>حامیان مالی و ECC Pro</strong></summary>
+
+ECC رایگان می‌ماند، زیرا حامیان مالی و کاربران Pro هزینه کار را تأمین می‌کنند. لوگوهای حامیان در بالای این README قرار دارند؛ فهرست کامل و سطوح حمایت مالی در [SPONSORS.md](SPONSORS.md) آمده است.
+
+ECC Pro تحلیل مخازن خصوصی، ممیزی‌های فعال‌شده با PR، اسکن مبتنی بر AgentShield، بررسی خودکار push و PR، استفاده اشتراکی تیمی و پشتیبانی اولویت‌دار را از طریق برنامه میزبانی‌شده GitHub اضافه می‌کند.
+
+<table>
+<tr>
+<td width="25%" align="center"><a href="https://ecc.tools/pricing"><strong>ECC Pro</strong><br /><sub>برنامه میزبانی‌شده GitHub برای مخازن خصوصی</sub></a></td>
+<td width="25%" align="center"><a href="https://github.com/sponsors/affaan-m"><strong>حمایت مالی از ECC</strong><br /><sub>تأمین مالی کار متن‌باز</sub></a></td>
+<td width="25%" align="center"><a href="https://github.com/affaan-m/ECC/discussions"><strong>جامعه</strong><br /><sub>پرسش و پاسخ، ایده‌ها و نمایش کارها</sub></a></td>
+<td width="25%" align="center"><a href="https://github.com/apps/ecc-tools"><strong>برنامه GitHub</strong><br /><sub>ممیزی PR و گردش‌کارهای میزبانی‌شده</sub></a></td>
+</tr>
+</table>
+
+[حامی شوید](https://github.com/sponsors/affaan-m) | [سطوح حمایت مالی](SPONSORS.md) | [برنامه حمایت مالی](SPONSORING.md)
+</details>
+
+<details>
+<summary><strong>مشارکت در پروژه</strong></summary>
+
+از مشارکت در مهارت‌ها، عامل‌ها، قواعد، hookها، مستندات، آزمون‌ها، آداپتورها و بهبودهای امنیتی استقبال می‌شود.
+
+- [راهنمای مشارکت](CONTRIBUTING.md)
+- [راهنمای توسعه مهارت](docs/SKILL-DEVELOPMENT-GUIDE.md)
+- [سیاست جای‌گذاری مهارت](docs/SKILL-PLACEMENT-POLICY.md)
+- [مرجع سریع فرمان‌ها](COMMANDS-QUICK-REF.md)
+
+خلاصه مراحل:
+۱. از مخزن Fork بگیرید.
+۲. مهارت خود را در مسیر skills/your-skill-name/SKILL.md (همراه با YAML frontmatter) ایجاد کنید.
+۳. یا یک عامل در agents/your-agent.md ایجاد کنید.
+۴. یک PR همراه با توضیح روشن درباره کارکرد و زمان استفاده از آن ارسال کنید.
+
+**ایده‌هایی برای مشارکت:**
+
+- مهارت‌های ویژه زبان (Rust، C#، Kotlin، Java): زبان‌های Go، Python، Perl، Swift، TypeScript و HarmonyOS/ArkTS از قبل گنجانده شده‌اند.
+- پیکربندی‌های ویژه چارچوب (Rails، FastAPI): Django، NestJS، Spring Boot و Laravel از قبل گنجانده شده‌اند.
+- عامل‌های DevOps (Kubernetes، Terraform، AWS، Docker)
+- راهبردهای آزمون (چارچوب‌های مختلف، رگرسیون بصری)
+- دانش تخصصی حوزه‌ها (ML، مهندسی داده و موبایل)
+</details>
+
+## پیوندها
+
+- **راهنمای خلاصه (از اینجا شروع کنید):** [راهنمای خلاصه ECC](https://x.com/affaan/status/2012378465664745795)
+- **راهنمای مفصل (پیشرفته):** [راهنمای مفصل ECC](https://x.com/affaan/status/2014040193557471352)
+- **راهنمای امنیت:** [راهنمای امنیت](./the-security-guide.md) | [رشته پست‌ها](https://x.com/affaan/status/2033263813387223421)
+- **دنبال کنید:** [@affaan](https://x.com/affaan)
+
+## مجوز
+
+MIT. آزادانه از آن استفاده کنید، با گردش‌کار خود سازگارش کنید و هر زمان توانستید در توسعه آن مشارکت کنید.
+
+**اگر این مخزن برایتان مفید است به آن ستاره بدهید. راهنماها را بخوانید. چیز ارزشمندی بسازید.**
